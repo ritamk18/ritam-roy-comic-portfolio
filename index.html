@@ -6,9 +6,16 @@
   <title>Ritam Roy — Black Edition Scrolling Comic Portfolio</title>
   <meta name="description" content="Spider-Verse inspired Black Edition interactive comic portfolio of Ritam Roy — UI/UX Designer who designs and ships production code.">
   <script>
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('js-animations');
-    }
+    (function () {
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var forceParam = new URLSearchParams(window.location.search).get('animations') === 'on';
+      if (!reduceMotion || forceParam) {
+        document.documentElement.classList.add('js-animations');
+        if (forceParam) {
+          document.documentElement.classList.add('force-motion');
+        }
+      }
+    })();
   </script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">
@@ -144,7 +151,7 @@
           <div data-comic-panel="1" data-reveal="right" data-assembly-order="1" class="md:col-span-5 bg-paper p-gutter-xs comic-p1">
             <article class="h-full min-h-[290px] md:min-h-[340px] bg-pitch-black comic-p1 relative overflow-hidden">
               <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_arrive_leap_01.jpg" alt="Hero leaping off a city rooftop between skyscrapers" class="absolute inset-0 w-full h-full object-cover object-center">
-              <span data-stagger="sfx" style="--stagger-index: 1;" aria-hidden="true" class="sfx-kinetic pointer-events-none select-none absolute top-4 left-4 md:top-6 md:left-5 font-headline text-[38px] md:text-[62px] leading-none text-cyan-burst comic-sfx -rotate-12 uppercase z-10">
+              <span data-stagger="sfx" style="--stagger-index: 1; --sfx-rot: -12deg;" aria-hidden="true" class="sfx-kinetic pointer-events-none select-none absolute top-4 left-4 md:top-6 md:left-5 font-headline text-[38px] md:text-[62px] leading-none text-cyan-burst comic-sfx -rotate-12 uppercase z-10">
                 WHOOSH!
               </span>
             </article>
@@ -154,7 +161,7 @@
           <div data-comic-panel="2" data-reveal="left" data-assembly-order="2" class="md:col-span-7 bg-paper p-gutter-xs comic-p2">
             <article class="h-full min-h-[290px] md:min-h-[340px] bg-pitch-black comic-p2 relative overflow-hidden">
               <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_arrive_dive_02.jpg" alt="Hero soaring and diving through city buildings toward the landing" class="absolute inset-0 w-full h-full object-cover object-center">
-              <span data-stagger="sfx" style="--stagger-index: 1;" aria-hidden="true" class="sfx-kinetic sfx-delay-1 pointer-events-none select-none absolute top-4 left-4 md:top-6 md:left-8 font-headline text-[40px] md:text-[68px] leading-none text-caption-yellow comic-sfx -rotate-6 uppercase z-10">
+              <span data-stagger="sfx" style="--stagger-index: 1; --sfx-rot: -6deg;" aria-hidden="true" class="sfx-kinetic sfx-delay-1 pointer-events-none select-none absolute top-4 left-4 md:top-6 md:left-8 font-headline text-[40px] md:text-[68px] leading-none text-caption-yellow comic-sfx -rotate-6 uppercase z-10">
                 POW!
               </span>
             </article>
@@ -171,7 +178,7 @@
               <div class="absolute inset-0 halftone-dark halftone-pulse pointer-events-none opacity-30"></div>
 
               <!-- IMPACT SFX INTEGRATED WITH FIST-SLAM SHOCKWAVE -->
-              <span data-stagger="sfx" style="--stagger-index: 1;" aria-hidden="true" class="sfx-kinetic sfx-delay-2 pointer-events-none select-none absolute bottom-5 left-4 md:bottom-9 md:left-9 font-headline text-[42px] md:text-[86px] leading-none text-caption-yellow comic-sfx -rotate-6 uppercase z-10">
+              <span data-stagger="sfx" style="--stagger-index: 1; --sfx-rot: -6deg;" aria-hidden="true" class="sfx-kinetic sfx-delay-2 pointer-events-none select-none absolute bottom-5 left-4 md:bottom-9 md:left-9 font-headline text-[42px] md:text-[86px] leading-none text-caption-yellow comic-sfx -rotate-6 uppercase z-10">
                 BOOM!
               </span>
 
@@ -697,6 +704,12 @@
     </footer>
 
   </div>
+
+  <!-- MOTION OVERRIDE PILL (SHOWN ONLY WHEN OS PREFERS-REDUCED-MOTION IS ACTIVE) -->
+  <button id="enable-motion-btn" type="button" hidden class="fixed bottom-4 right-4 z-50 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-caption-yellow text-on-caption-yellow border-2 border-ink rounded-sm comic-shadow-cyan font-label text-label-sm uppercase cursor-pointer hover:translate-x-[1px] hover:translate-y-[1px] transition-transform duration-state-change">
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">animation</span>
+    <span>OS Reduced Motion On • Play Animations</span>
+  </button>
 
   <!-- CASE-STUDY ISSUE READER MODAL -->
   <dialog id="issue-modal" aria-labelledby="issue-modal-title" aria-describedby="issue-modal-meta" class="w-[95vw] max-w-4xl bg-paper text-ink border-4 border-ink rounded-none comic-shadow-magenta p-0 overflow-hidden">

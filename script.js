@@ -2,6 +2,12 @@
   'use strict';
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const enableMotionBtn = document.getElementById('enable-motion-btn');
+  let motionForced = document.documentElement.classList.contains('force-motion');
+
+  function shouldReduceMotion() {
+    return prefersReducedMotion.matches && !motionForced;
+  }
 
   // -------------------------------------------------------------------------
   // 1. Initial Black Screen Intro + Multi-Directional Section Assembly
@@ -40,6 +46,9 @@
   const assemblyPanels = sectionAssemblies['hero-sequence'].panels;
   const scrollPanels = panels.filter((panel) => !assemblyPanels.includes(panel));
   let activeTimers = [];
+  let sectionTimers = [];
+  let panelObserver = null;
+  const manuallyAssembling = new Set();
 
   function revealPanel(panel) {
     if (panel) {
@@ -51,28 +60,57 @@
     panels.forEach(revealPanel);
   }
 
+  function clearAllTimers() {
+    activeTimers.forEach((id) => window.clearTimeout(id));
+    activeTimers = [];
+    sectionTimers.forEach((id) => window.clearTimeout(id));
+    sectionTimers = [];
+  }
+
   function runSectionAssembly(sectionId, initialDelayOffset) {
     const group = sectionAssemblies[sectionId];
-    if (!group || prefersReducedMotion.matches) return;
+    if (!group || shouldReduceMotion()) return;
 
-    group.panels.forEach((panel) => panel.classList.remove('is-revealed'));
-    // Force layout flush so the reset off-screen state is committed before sliding in
+    sectionTimers.forEach((id) => window.clearTimeout(id));
+    sectionTimers = [];
+    manuallyAssembling.clear();
+
+    group.panels.forEach((panel) => {
+      panel.classList.remove('is-revealed');
+      manuallyAssembling.add(panel);
+    });
     void document.body.offsetWidth;
 
     group.panels.forEach((panel, index) => {
       const delay = (group.delays[index] ?? 120 + index * 240) + (initialDelayOffset || 0);
       const timerId = window.setTimeout(() => {
         revealPanel(panel);
+        manuallyAssembling.delete(panel);
+        if (panelObserver) panelObserver.unobserve(panel);
       }, delay);
-      activeTimers.push(timerId);
+      sectionTimers.push(timerId);
     });
   }
 
-  if (prefersReducedMotion.matches || !('IntersectionObserver' in window)) {
-    revealAllImmediately();
-  } else {
-    // Phase A: Pause briefly on the blank black screen showing ONLY the header bar,
-    // then assemble the top 3 panels in sequence: Right (1) -> Left (2) -> Right (3).
+  function startAnimations(resetPanels) {
+    clearAllTimers();
+    if (panelObserver) {
+      panelObserver.disconnect();
+      panelObserver = null;
+    }
+    manuallyAssembling.clear();
+
+    if (resetPanels) {
+      panels.forEach((panel) => panel.classList.remove('is-revealed'));
+      void document.body.offsetWidth;
+    }
+
+    if (shouldReduceMotion() || !('IntersectionObserver' in window)) {
+      revealAllImmediately();
+      return;
+    }
+
+    // Phase A: Blank black screen + header bar -> top 3 panels assemble Right -> Left -> Right
     sectionAssemblies['hero-sequence'].panels.forEach((panel, index) => {
       const delay = sectionAssemblies['hero-sequence'].delays[index];
       const timerId = window.setTimeout(() => {
@@ -81,18 +119,18 @@
       activeTimers.push(timerId);
     });
 
-    // Phase B: Scroll-triggered assembly for Intro, Action, Case Studies, and About Me.
-    // Paired spread panels (4->5->6 and 7->8) assemble together when their lead panel enters.
+    // Phase B: Scroll-triggered assembly for Intro, Action, Case Studies, and About Me
     const pairedTriggers = new Map([
       ['4', [getPanel(5), getPanel(6)]],
       ['7', [getPanel(8)]],
     ]);
 
-    const panelObserver = new IntersectionObserver(
+    panelObserver = new IntersectionObserver(
       (entries, observer) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const target = entry.target;
+            if (manuallyAssembling.has(target)) return;
             revealPanel(target);
             observer.unobserve(target);
 
@@ -100,7 +138,7 @@
             const partners = pairedTriggers.get(panelId);
             if (partners) {
               partners.forEach((partner, idx) => {
-                if (partner && !partner.classList.contains('is-revealed')) {
+                if (partner && !partner.classList.contains('is-revealed') && !manuallyAssembling.has(partner)) {
                   const t = window.setTimeout(() => {
                     revealPanel(partner);
                     observer.unobserve(partner);
@@ -120,31 +158,45 @@
 
     const observerStartTimer = window.setTimeout(() => {
       scrollPanels.forEach((panel) => {
-        panelObserver.observe(panel);
+        if (panelObserver) panelObserver.observe(panel);
       });
     }, 1150);
     activeTimers.push(observerStartTimer);
+  }
 
-    // Phase C: Re-assemble any section cleanly when clicking its header shortcut button
-    document.querySelectorAll('[data-nav-section]').forEach((link) => {
-      link.addEventListener('click', () => {
-        const targetId = link.getAttribute('data-nav-section');
-        if (!targetId || !sectionAssemblies[targetId]) return;
-        const offset = targetId === 'hero-sequence' ? 0 : 260;
-        runSectionAssembly(targetId, offset);
-      });
-    });
-
-    // Fallback: if OS reduced-motion is enabled dynamically while open
-    prefersReducedMotion.addEventListener('change', (e) => {
-      if (e.matches) {
-        activeTimers.forEach((id) => window.clearTimeout(id));
-        activeTimers = [];
-        panelObserver.disconnect();
-        revealAllImmediately();
-      }
+  // Show the subtle override button when OS reduced-motion is active so the user
+  // can still play all animations on demand in Chrome without changing OS settings.
+  if (prefersReducedMotion.matches && !motionForced && enableMotionBtn) {
+    enableMotionBtn.hidden = false;
+    enableMotionBtn.addEventListener('click', () => {
+      motionForced = true;
+      document.documentElement.classList.add('force-motion', 'js-animations');
+      enableMotionBtn.hidden = true;
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      startAnimations(true);
     });
   }
+
+  // Re-assemble any section cleanly when clicking its header shortcut button
+  document.querySelectorAll('[data-nav-section]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const targetId = link.getAttribute('data-nav-section');
+      if (!targetId || !sectionAssemblies[targetId]) return;
+      const offset = targetId === 'hero-sequence' ? 0 : 260;
+      runSectionAssembly(targetId, offset);
+    });
+  });
+
+  prefersReducedMotion.addEventListener('change', (e) => {
+    if (e.matches && !motionForced) {
+      clearAllTimers();
+      if (panelObserver) panelObserver.disconnect();
+      revealAllImmediately();
+      if (enableMotionBtn) enableMotionBtn.hidden = false;
+    }
+  });
+
+  startAnimations(false);
 
   // -------------------------------------------------------------------------
   // 2. Scroll Progress Rail & Sticky Header Scroll-Spy Navigation
