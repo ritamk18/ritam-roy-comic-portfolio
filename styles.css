@@ -53,9 +53,29 @@ body {
   box-shadow: 3px 3px 0px #141010;
 }
 
-/* Spider-Verse CMYK Misregistration */
+/* Spider-Verse CMYK Misregistration + Chromatic Shimmer */
 .spiderverse-title {
   text-shadow: -3px 2px 0px #00E3FD, 3px -2px 0px #E70072;
+  animation: cmykPulse 5.5s ease-in-out infinite;
+}
+
+@keyframes cmykPulse {
+  0%, 84%, 100% {
+    text-shadow: -3px 2px 0px #00E3FD, 3px -2px 0px #E70072;
+    transform: translate3d(0, 0, 0);
+  }
+  87% {
+    text-shadow: -5px 3px 0px #00E3FD, 5px -3px 0px #E70072;
+    transform: translate3d(-1px, 0, 0);
+  }
+  90% {
+    text-shadow: -2px 1px 0px #00E3FD, 4px -2px 0px #E70072;
+    transform: translate3d(1px, 0, 0);
+  }
+  93% {
+    text-shadow: -4px 2px 0px #00E3FD, 3px -3px 0px #E70072;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 .comic-sfx {
@@ -63,6 +83,28 @@ body {
   paint-order: stroke fill;
   text-shadow: 4px 4px 0px #141010, -2px -1px 0px #00E3FD, 6px 6px 0px #E70072;
   letter-spacing: 0.04em;
+}
+
+/* Kinetic SFX Idle Float & Punch */
+@keyframes sfxFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) scale(1.03);
+  }
+}
+
+.is-revealed .sfx-kinetic {
+  animation: sfxFloat 3.4s ease-in-out 900ms infinite;
+}
+
+.is-revealed .sfx-delay-1 {
+  animation-delay: 1300ms;
+}
+
+.is-revealed .sfx-delay-2 {
+  animation-delay: 1700ms;
 }
 
 /* Exact Comic Panel Clip-Path Geometry (Desktop) */
@@ -80,7 +122,7 @@ body {
   .comic-p15 { clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); }
 }
 
-/* Mobile-friendly diamond/chamfered cut for Panel 15 so content never clips */
+/* Mobile-friendly chamfered diamond cut for Panel 15 */
 @media (max-width: 767px) {
   .comic-p15 {
     clip-path: polygon(8% 0%, 92% 0%, 100% 8%, 100% 92%, 92% 100%, 8% 100%, 0% 92%, 0% 8%);
@@ -96,6 +138,15 @@ body {
 .halftone-light {
   background-image: radial-gradient(rgba(20, 16, 16, 0.14) 1.2px, transparent 1.2px);
   background-size: 8px 8px;
+}
+
+@keyframes halftoneBreath {
+  0%, 100% { opacity: 0.24; }
+  50% { opacity: 0.42; }
+}
+
+.halftone-pulse {
+  animation: halftoneBreath 4s ease-in-out infinite;
 }
 
 /* Hologram Orbit Animations (Panel 5) */
@@ -121,29 +172,67 @@ body {
   animation: holoCounterSpin 16s linear infinite;
 }
 
+/* Header Navigation Tactile & Entrance Polish */
+.nav-pill {
+  transition:
+    background-color 140ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 140ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.nav-pill:hover {
+  transform: translate3d(-2px, -2px, 0);
+  box-shadow: 3px 3px 0px #FFFDF7;
+}
+
+.nav-pill.is-active {
+  background-color: #FFE600;
+  color: #141010;
+  box-shadow: 3px 3px 0px #00E3FD;
+}
+
+#scroll-progress {
+  transition: transform 80ms linear;
+}
+
 /* ==========================================================================
-   Scroll-Driven Comic Panel Reveal & Staggered Drawn-In Sequences
+   Initial Black Screen + Top 3 Assembly (Right -> Left -> Right)
+   & Scroll-Driven Panel Reveals + Staggered Drawn-In Content
    ========================================================================== */
 
 .js-animations [data-comic-panel] {
   opacity: 0;
   will-change: transform, opacity;
   transition:
-    opacity 540ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 580ms cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 680ms cubic-bezier(0.16, 1.08, 0.3, 1);
 }
 
 .js-animations [data-comic-panel][data-reveal="left"] {
-  transform: translate3d(-64px, 14px, 0);
+  transform: translate3d(-110px, 18px, 0) scale(0.95) rotate(-1.5deg);
 }
 
 .js-animations [data-comic-panel][data-reveal="right"] {
-  transform: translate3d(64px, 14px, 0);
+  transform: translate3d(110px, 18px, 0) scale(0.95) rotate(1.5deg);
+}
+
+/* Stronger entrance sweep for the top 3 assembling hero panels */
+.js-animations [data-comic-panel="1"][data-reveal="right"] {
+  transform: translate3d(130px, -20px, 0) scale(0.94) rotate(2deg);
+}
+
+.js-animations [data-comic-panel="2"][data-reveal="left"] {
+  transform: translate3d(-130px, -20px, 0) scale(0.94) rotate(-2deg);
+}
+
+.js-animations [data-comic-panel="3"][data-reveal="right"] {
+  transform: translate3d(150px, 28px, 0) scale(0.95) rotate(1.5deg);
 }
 
 .js-animations [data-comic-panel].is-revealed {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
 }
 
 /* Staggered inner elements: drawn-in / inked-in sequence per panel */
@@ -151,29 +240,29 @@ body {
   opacity: 0;
   will-change: transform, opacity;
   transition:
-    opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 460ms cubic-bezier(0.2, 0.9, 0.25, 1.12);
-  transition-delay: calc(var(--stagger-index, 0) * 120ms + 130ms);
+    opacity 440ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 520ms cubic-bezier(0.22, 1.24, 0.36, 1);
+  transition-delay: calc(var(--stagger-index, 0) * 140ms + 150ms);
 }
 
 .js-animations [data-comic-panel] [data-stagger="art"] {
-  transform: scale(1.04);
+  transform: scale(1.07);
   transition:
-    opacity 500ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 640ms cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 540ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 760ms cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: 80ms;
 }
 
 .js-animations [data-comic-panel] [data-stagger="sfx"] {
-  transform: translate3d(0, 14px, 0) scale(0.86) rotate(-4deg);
+  transform: translate3d(0, 18px, 0) scale(0.6) rotate(-10deg);
 }
 
 .js-animations [data-comic-panel] [data-stagger="bubble"] {
-  transform: translate3d(0, 18px, 0) scale(0.94);
+  transform: translate3d(0, 22px, 0) scale(0.9);
 }
 
 .js-animations [data-comic-panel] [data-stagger="detail"] {
-  transform: translate3d(0, 16px, 0);
+  transform: translate3d(0, 18px, 0) scale(0.96);
 }
 
 .js-animations [data-comic-panel].is-revealed [data-stagger] {
@@ -181,20 +270,44 @@ body {
   transform: none;
 }
 
-/* Subtle comic panel hover lift for interactive case studies */
+/* Speech bubble hover pop */
+[data-comic-panel] .comic-shadow-cyan,
+[data-comic-panel] .comic-shadow-magenta,
+[data-comic-panel] .comic-shadow-yellow {
+  transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-comic-panel] .comic-shadow-cyan:hover {
+  transform: translate3d(-2px, -2px, 0);
+  box-shadow: 8px 8px 0px #00E3FD;
+}
+
+[data-comic-panel] .comic-shadow-magenta:hover {
+  transform: translate3d(-2px, -2px, 0);
+  box-shadow: 8px 8px 0px #E70072;
+}
+
+[data-comic-panel] .comic-shadow-yellow:hover {
+  transform: translate3d(-2px, -2px, 0);
+  box-shadow: 8px 8px 0px #FFE600;
+}
+
+/* Case Study panel hover lift + artwork zoom */
 .case-panel-interactive {
-  transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .case-panel-interactive:hover {
-  transform: translate3d(-2px, -2px, 0);
+  transform: translate3d(-3px, -3px, 0);
+  box-shadow: 8px 8px 0px #00E3FD;
 }
 
-/* Nav active state */
-.nav-pill.is-active {
-  background-color: #FFE600;
-  color: #141010;
-  box-shadow: 3px 3px 0px #00E3FD;
+.case-panel-interactive img {
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.case-panel-interactive:hover img {
+  transform: scale(1.04);
 }
 
 /* Modal dialog backdrop & open animation */
@@ -204,13 +317,13 @@ dialog::backdrop {
 }
 
 dialog[open] {
-  animation: modalPop 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: modalPop 260ms cubic-bezier(0.16, 1.12, 0.3, 1) both;
 }
 
 @keyframes modalPop {
   from {
     opacity: 0;
-    transform: translate3d(0, 14px, 0) scale(0.97);
+    transform: translate3d(0, 18px, 0) scale(0.95);
   }
   to {
     opacity: 1;
@@ -218,7 +331,7 @@ dialog[open] {
   }
 }
 
-/* Respect prefers-reduced-motion: show panels immediately without sliding */
+/* Respect prefers-reduced-motion: show all panels immediately without sliding */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
@@ -227,11 +340,17 @@ dialog[open] {
   .js-animations [data-comic-panel],
   .js-animations [data-comic-panel][data-reveal="left"],
   .js-animations [data-comic-panel][data-reveal="right"],
+  .js-animations [data-comic-panel="1"][data-reveal="right"],
+  .js-animations [data-comic-panel="2"][data-reveal="left"],
+  .js-animations [data-comic-panel="3"][data-reveal="right"],
   .js-animations [data-comic-panel] [data-stagger],
   .js-animations [data-comic-panel] [data-stagger="art"],
   .js-animations [data-comic-panel] [data-stagger="sfx"],
   .js-animations [data-comic-panel] [data-stagger="bubble"],
   .js-animations [data-comic-panel] [data-stagger="detail"],
+  .spiderverse-title,
+  .is-revealed .sfx-kinetic,
+  .halftone-pulse,
   .holo-orbit,
   .holo-orbit-item,
   .holo-ring-reverse,

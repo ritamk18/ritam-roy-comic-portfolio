@@ -124,6 +124,9 @@
           </a>
         </nav>
       </div>
+      <div aria-hidden="true" class="h-[3px] w-full bg-pitch-black overflow-hidden">
+        <div id="scroll-progress" class="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-cyan-burst via-magenta-burst to-caption-yellow"></div>
+      </div>
     </header>
 
     <!-- MAIN SINGLE-PAGE SCROLLING COMIC -->
@@ -137,21 +140,21 @@
         <!-- ROW 1: TOP 2 SLANTED PANELS (PANELS 1 & 2) -->
         <section aria-label="Superhero Arrival Sequence" class="grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-stretch relative z-10">
 
-          <!-- PANEL 1 (TOP-LEFT TRAPEZOID): LEAPING OFF SKYSCRAPER + WHOOSH! -->
-          <div data-comic-panel="1" data-reveal="left" class="md:col-span-5 bg-paper p-gutter-xs comic-p1">
+          <!-- PANEL 1 (TOP-LEFT TRAPEZOID): LEAPING OFF SKYSCRAPER + WHOOSH! (ENTERS FROM RIGHT) -->
+          <div data-comic-panel="1" data-reveal="right" data-assembly-order="1" class="md:col-span-5 bg-paper p-gutter-xs comic-p1">
             <article class="h-full min-h-[290px] md:min-h-[340px] bg-pitch-black comic-p1 relative overflow-hidden">
               <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_arrive_leap_01.jpg" alt="Hero leaping off a city rooftop between skyscrapers" class="absolute inset-0 w-full h-full object-cover object-center">
-              <span data-stagger="sfx" style="--stagger-index: 1;" aria-hidden="true" class="pointer-events-none select-none absolute top-4 left-4 md:top-6 md:left-5 font-headline text-[38px] md:text-[62px] leading-none text-cyan-burst comic-sfx -rotate-12 uppercase z-10">
+              <span data-stagger="sfx" style="--stagger-index: 1;" aria-hidden="true" class="sfx-kinetic pointer-events-none select-none absolute top-4 left-4 md:top-6 md:left-5 font-headline text-[38px] md:text-[62px] leading-none text-cyan-burst comic-sfx -rotate-12 uppercase z-10">
                 WHOOSH!
               </span>
             </article>
           </div>
 
-          <!-- PANEL 2 (TOP-RIGHT TRAPEZOID): DIVING THROUGH CITY BUILDINGS + POW! -->
-          <div data-comic-panel="2" data-reveal="right" class="md:col-span-7 bg-paper p-gutter-xs comic-p2">
+          <!-- PANEL 2 (TOP-RIGHT TRAPEZOID): DIVING THROUGH CITY BUILDINGS + POW! (ENTERS FROM LEFT) -->
+          <div data-comic-panel="2" data-reveal="left" data-assembly-order="2" class="md:col-span-7 bg-paper p-gutter-xs comic-p2">
             <article class="h-full min-h-[290px] md:min-h-[340px] bg-pitch-black comic-p2 relative overflow-hidden">
               <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_arrive_dive_02.jpg" alt="Hero soaring and diving through city buildings toward the landing" class="absolute inset-0 w-full h-full object-cover object-center">
-              <span data-stagger="sfx" style="--stagger-index: 1;" aria-hidden="true" class="pointer-events-none select-none absolute top-4 left-4 md:top-6 md:left-8 font-headline text-[40px] md:text-[68px] leading-none text-caption-yellow comic-sfx -rotate-6 uppercase z-10">
+              <span data-stagger="sfx" style="--stagger-index: 1;" aria-hidden="true" class="sfx-kinetic sfx-delay-1 pointer-events-none select-none absolute top-4 left-4 md:top-6 md:left-8 font-headline text-[40px] md:text-[68px] leading-none text-caption-yellow comic-sfx -rotate-6 uppercase z-10">
                 POW!
               </span>
             </article>
@@ -159,16 +162,16 @@
 
         </section>
 
-        <!-- ROW 2 (PANEL 3): MASSIVE DIAGONAL CENTERPIECE HERO SPLASH -->
+        <!-- ROW 2 (PANEL 3): MASSIVE DIAGONAL CENTERPIECE HERO SPLASH (ENTERS FROM RIGHT) -->
         <section id="hero" aria-labelledby="hero-heading" class="mt-gutter-sm md:-mt-20 relative z-20">
-          <div data-comic-panel="3" data-reveal="left" class="bg-paper p-gutter-xs comic-p3">
+          <div data-comic-panel="3" data-reveal="right" data-assembly-order="3" class="bg-paper p-gutter-xs comic-p3">
             <div class="w-full relative bg-pitch-black comic-p3 overflow-hidden min-h-[460px] md:min-h-[580px]">
               <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_superhero_landing.jpg" alt="Dynamic comic illustration of Ritam Roy performing a superhero landing" class="w-full h-[460px] md:h-[580px] object-cover object-center">
               <div class="absolute inset-0 bg-gradient-to-r from-pitch-black/15 via-pitch-black/35 to-pitch-black/90 pointer-events-none"></div>
-              <div class="absolute inset-0 halftone-dark pointer-events-none opacity-30"></div>
+              <div class="absolute inset-0 halftone-dark halftone-pulse pointer-events-none opacity-30"></div>
 
               <!-- IMPACT SFX INTEGRATED WITH FIST-SLAM SHOCKWAVE -->
-              <span data-stagger="sfx" style="--stagger-index: 1;" aria-hidden="true" class="pointer-events-none select-none absolute bottom-5 left-4 md:bottom-9 md:left-9 font-headline text-[42px] md:text-[86px] leading-none text-caption-yellow comic-sfx -rotate-6 uppercase z-10">
+              <span data-stagger="sfx" style="--stagger-index: 1;" aria-hidden="true" class="sfx-kinetic sfx-delay-2 pointer-events-none select-none absolute bottom-5 left-4 md:bottom-9 md:left-9 font-headline text-[42px] md:text-[86px] leading-none text-caption-yellow comic-sfx -rotate-6 uppercase z-10">
                 BOOM!
               </span>
 

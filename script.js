@@ -4,12 +4,21 @@
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // -------------------------------------------------------------------------
-  // 1. Scroll-Triggered Comic Panel Reveal (Alternating Left/Right + Stagger)
+  // 1. Initial Black Screen Intro + Top 3 Panels Assemble (Right -> Left -> Right)
+  //    Then Scroll-Triggered Reveals for Panels 4-15
   // -------------------------------------------------------------------------
   const panels = Array.from(document.querySelectorAll('[data-comic-panel]'));
+  const assemblyPanels = [
+    document.querySelector('[data-comic-panel="1"]'),
+    document.querySelector('[data-comic-panel="2"]'),
+    document.querySelector('[data-comic-panel="3"]'),
+  ].filter(Boolean);
+  const scrollPanels = panels.filter((panel) => !assemblyPanels.includes(panel));
 
   function revealPanel(panel) {
-    panel.classList.add('is-revealed');
+    if (panel) {
+      panel.classList.add('is-revealed');
+    }
   }
 
   function revealAllImmediately() {
@@ -19,6 +28,21 @@
   if (prefersReducedMotion.matches || !('IntersectionObserver' in window)) {
     revealAllImmediately();
   } else {
+    // Phase A: Pause briefly on the blank black screen showing ONLY the header bar,
+    // then assemble the top 3 panels in sequence: Right (1) -> Left (2) -> Right (3).
+    const assemblyTimingsMs = [520, 880, 1240];
+    const assemblyTimers = [];
+
+    assemblyPanels.forEach((panel, index) => {
+      const delay = assemblyTimingsMs[index] ?? 520 + index * 360;
+      const timerId = window.setTimeout(() => {
+        revealPanel(panel);
+      }, delay);
+      assemblyTimers.push(timerId);
+    });
+
+    // Phase B: Observe panels 4-15 only after the initial black-screen beat
+    // so tall viewports don't bypass the dramatic black-screen header intro.
     const panelObserver = new IntersectionObserver(
       (entries, observer) => {
         entries.forEach((entry) => {
@@ -29,29 +53,44 @@
         });
       },
       {
-        threshold: 0.12,
-        rootMargin: '0px 0px -36px 0px',
+        threshold: 0.14,
+        rootMargin: '0px 0px -44px 0px',
       }
     );
 
-    // Defer observation by one animation frame so above-the-fold panels also animate in smoothly
-    requestAnimationFrame(() => {
-      panels.forEach((panel) => {
+    const observerStartTimer = window.setTimeout(() => {
+      scrollPanels.forEach((panel) => {
         panelObserver.observe(panel);
       });
-    });
+    }, 1150);
 
-    // Fallback: if user changes OS reduced-motion setting while page is open
+    // Fallback: if OS reduced-motion is enabled dynamically while open
     prefersReducedMotion.addEventListener('change', (e) => {
       if (e.matches) {
+        assemblyTimers.forEach((id) => window.clearTimeout(id));
+        window.clearTimeout(observerStartTimer);
+        panelObserver.disconnect();
         revealAllImmediately();
       }
     });
   }
 
   // -------------------------------------------------------------------------
-  // 2. Sticky Header Scroll-Spy Navigation
+  // 2. Scroll Progress Rail & Sticky Header Scroll-Spy Navigation
   // -------------------------------------------------------------------------
+  const progressBar = document.getElementById('scroll-progress');
+
+  function updateScrollProgress() {
+    if (!progressBar) return;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    progressBar.style.transform = `scaleX(${ratio})`;
+  }
+
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+  window.addEventListener('resize', updateScrollProgress, { passive: true });
+  updateScrollProgress();
+
   const navLinks = Array.from(document.querySelectorAll('[data-nav-section]'));
   const sections = navLinks
     .map((link) => {
@@ -185,7 +224,6 @@
     renderIssue(activeIssueIdx + 1);
   });
 
-  // Close dialogs on backdrop click
   document.querySelectorAll('dialog').forEach((dialog) => {
     dialog.addEventListener('click', (event) => {
       if (event.target === dialog) {
