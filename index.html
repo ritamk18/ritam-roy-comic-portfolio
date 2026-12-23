@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ritam Roy — Black Edition Scrolling Comic Portfolio</title>
+  <meta name="description" content="Spider-Verse inspired Black Edition interactive comic portfolio of Ritam Roy — UI/UX Designer who designs and ships production code.">
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-animations');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            "pitch-black": "#000000",
+            "ink-surface": "#0B0B0D",
+            "ink": "#141010",
+            "paper": "#FFFDF7",
+            "caption-yellow": "#FFE600",
+            "on-caption-yellow": "#141010",
+            "cyan-burst": "#00E3FD",
+            "on-cyan-burst": "#002A30",
+            "magenta-burst": "#E70072",
+            "on-magenta-burst": "#FFFFFF",
+            "light-primary": "#BF0016",
+            "light-on-primary": "#FFFFFF",
+            "light-secondary": "#006875",
+            "light-on-secondary": "#FFFFFF",
+            "light-scrim": "#141010",
+            "dark-surface": "#000000",
+            "dark-surface-container": "#111115",
+            "dark-on-surface": "#FFFDF7",
+            "dark-on-surface-variant": "#D4C9C7"
+          },
+          fontFamily: {
+            display: ["Ceviche One", "cursive"],
+            headline: ["Ceviche One", "cursive"],
+            title: ["Truculenta", "sans-serif"],
+            body: ["Truculenta", "sans-serif"],
+            label: ["Spline Sans Mono", "monospace"]
+          },
+          fontSize: {
+            "display-lg": ["64px", { lineHeight: "68px", letterSpacing: "1px", fontWeight: "400" }],
+            "display-lg-mobile": ["32px", { lineHeight: "36px", letterSpacing: "0.5px", fontWeight: "400" }],
+            "display-md": ["48px", { lineHeight: "52px", letterSpacing: "0.5px", fontWeight: "400" }],
+            "display-md-mobile": ["28px", { lineHeight: "32px", letterSpacing: "0.25px", fontWeight: "400" }],
+            "headline-lg": ["36px", { lineHeight: "40px", letterSpacing: "0.5px", fontWeight: "400" }],
+            "headline-lg-mobile": ["26px", { lineHeight: "30px", letterSpacing: "0.25px", fontWeight: "400" }],
+            "headline-md": ["24px", { lineHeight: "30px", letterSpacing: "0px", fontWeight: "800" }],
+            "title-lg": ["20px", { lineHeight: "26px", letterSpacing: "0px", fontWeight: "700" }],
+            "title-md": ["17px", { lineHeight: "22px", letterSpacing: "0.1px", fontWeight: "700" }],
+            "body-lg": ["18px", { lineHeight: "27px", letterSpacing: "0px", fontWeight: "500" }],
+            "body-md": ["16px", { lineHeight: "24px", letterSpacing: "0px", fontWeight: "400" }],
+            "label-lg": ["13px", { lineHeight: "18px", letterSpacing: "0.8px", fontWeight: "700" }],
+            "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.6px", fontWeight: "700" }]
+          },
+          spacing: {
+            "gutter-xs": "4px",
+            "gutter-sm": "8px",
+            "gutter-md": "16px",
+            "gutter-lg": "24px",
+            "gutter-xl": "32px",
+            "section": "56px"
+          },
+          borderRadius: {
+            none: "0px",
+            sm: "2px",
+            DEFAULT: "4px",
+            md: "8px",
+            lg: "12px",
+            full: "9999px"
+          },
+          transitionDuration: {
+            "state-change": "120ms"
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ceviche+One&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Truculenta:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="bg-pitch-black text-paper font-body antialiased">
+  <div class="page-shell min-h-screen flex flex-col bg-pitch-black">
+
+    <!-- STICKY MINIMALIST COMIC SCROLL BAR -->
+    <header class="sticky top-0 z-50 bg-pitch-black/95 border-b-2 border-paper/30 backdrop-blur-sm">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="#hero-sequence" class="flex items-center gap-gutter-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-burst">
+          <span class="px-gutter-sm py-gutter-xs bg-light-primary text-light-on-primary border-2 border-paper rounded-sm font-label text-label-sm uppercase">
+            UI/UX DESIGNER
+          </span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-paper uppercase">
+            RITAM ROY
+          </span>
+        </a>
+
+        <nav aria-label="Comic sections" class="flex flex-wrap items-center gap-gutter-sm">
+          <a href="#hero-sequence" data-nav-section="hero-sequence" class="nav-pill is-active px-gutter-md py-gutter-xs border-2 border-paper bg-ink-surface text-paper font-label text-label-sm uppercase rounded-sm hover:bg-caption-yellow hover:text-on-caption-yellow transition-colors duration-state-change">
+            01. Hero
+          </a>
+          <a href="#intro" data-nav-section="intro" class="nav-pill px-gutter-md py-gutter-xs border-2 border-paper bg-ink-surface text-paper font-label text-label-sm uppercase rounded-sm hover:bg-cyan-burst hover:text-on-cyan-burst transition-colors duration-state-change">
+            02. Intro
+          </a>
+          <a href="#action" data-nav-section="action" class="nav-pill px-gutter-md py-gutter-xs border-2 border-paper bg-ink-surface text-paper font-label text-label-sm uppercase rounded-sm hover:bg-magenta-burst hover:text-on-magenta-burst transition-colors duration-state-change">
+            03. Action
+          </a>
+          <a href="#case-studies" data-nav-section="case-studies" class="nav-pill px-gutter-md py-gutter-xs border-2 border-paper bg-ink-surface text-paper font-label text-label-sm uppercase rounded-sm hover:bg-caption-yellow hover:text-on-caption-yellow transition-colors duration-state-change">
+            04. Case Studies
+          </a>
+          <a href="#about-me" data-nav-section="about-me" class="nav-pill px-gutter-md py-gutter-xs border-2 border-paper bg-ink-surface text-paper font-label text-label-sm uppercase rounded-sm hover:bg-cyan-burst hover:text-on-cyan-burst transition-colors duration-state-change">
+            05. About Me
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- MAIN SINGLE-PAGE SCROLLING COMIC -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg flex flex-col">
+
+      <!-- =================================================================== -->
+      <!-- CHAPTER 01: SUPERHERO ARRIVAL & HERO SPLASH (PANELS 1, 2, 3)        -->
+      <!-- =================================================================== -->
+      <div id="hero-sequence" class="scroll-mt-20">
+
+        <!-- ROW 1: TOP 2 SLANTED PANELS (PANELS 1 & 2) -->
+        <section aria-label="Superhero Arrival Sequence" class="grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-stretch relative z-10">
+
+          <!-- PANEL 1 (TOP-LEFT TRAPEZOID): LEAPING OFF SKYSCRAPER + WHOOSH! -->
+          <div data-comic-panel="1" data-reveal="left" class="md:col-span-5 bg-paper p-gutter-xs comic-p1">
+            <article class="h-full min-h-[290px] md:min-h-[340px] bg-pitch-black comic-p1 relative overflow-hidden">
+              <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_arrive_leap_01.jpg" alt="Hero leaping off a city rooftop between skyscrapers" class="absolute inset-0 w-full h-full object-cover object-center">
+              <span data-stagger="sfx" style="--stagger-index: 1;" aria-hidden="true" class="pointer-events-none select-none absolute top-4 left-4 md:top-6 md:left-5 font-headline text-[38px] md:text-[62px] leading-none text-cyan-burst comic-sfx -rotate-12 uppercase z-10">
+                WHOOSH!
+              </span>
+            </article>
+          </div>
+
+          <!-- PANEL 2 (TOP-RIGHT TRAPEZOID): DIVING THROUGH CITY BUILDINGS + POW! -->
+          <div data-comic-panel="2" data-reveal="right" class="md:col-span-7 bg-paper p-gutter-xs comic-p2">
+            <article class="h-full min-h-[290px] md:min-h-[340px] bg-pitch-black comic-p2 relative overflow-hidden">
+              <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_arrive_dive_02.jpg" alt="Hero soaring and diving through city buildings toward the landing" class="absolute inset-0 w-full h-full object-cover object-center">
+              <span data-stagger="sfx" style="--stagger-index: 1;" aria-hidden="true" class="pointer-events-none select-none absolute top-4 left-4 md:top-6 md:left-8 font-headline text-[40px] md:text-[68px] leading-none text-caption-yellow comic-sfx -rotate-6 uppercase z-10">
+                POW!
+              </span>
+            </article>
+          </div>
+
+        </section>
+
+        <!-- ROW 2 (PANEL 3): MASSIVE DIAGONAL CENTERPIECE HERO SPLASH -->
+        <section id="hero" aria-labelledby="hero-heading" class="mt-gutter-sm md:-mt-20 relative z-20">
+          <div data-comic-panel="3" data-reveal="left" class="bg-paper p-gutter-xs comic-p3">
+            <div class="w-full relative bg-pitch-black comic-p3 overflow-hidden min-h-[460px] md:min-h-[580px]">
+              <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_superhero_landing.jpg" alt="Dynamic comic illustration of Ritam Roy performing a superhero landing" class="w-full h-[460px] md:h-[580px] object-cover object-center">
+              <div class="absolute inset-0 bg-gradient-to-r from-pitch-black/15 via-pitch-black/35 to-pitch-black/90 pointer-events-none"></div>
+              <div class="absolute inset-0 halftone-dark pointer-events-none opacity-30"></div>
+
+              <!-- IMPACT SFX INTEGRATED WITH FIST-SLAM SHOCKWAVE -->
+              <span data-stagger="sfx" style="--stagger-index: 1;" aria-hidden="true" class="pointer-events-none select-none absolute bottom-5 left-4 md:bottom-9 md:left-9 font-headline text-[42px] md:text-[86px] leading-none text-caption-yellow comic-sfx -rotate-6 uppercase z-10">
+                BOOM!
+              </span>
+
+              <!-- ONLY ONE TEXT ELEMENT BESIDE THE CHARACTER -->
+              <div data-stagger="bubble" style="--stagger-index: 2;" class="absolute inset-y-0 right-0 w-full md:w-[44%] flex items-end md:items-center justify-end p-gutter-lg md:p-gutter-xl pb-gutter-xl md:pb-24">
+                <h1 id="hero-heading" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-paper spiderverse-title uppercase text-right text-balance">
+                  A designer who can build
+                </h1>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- CHAPTER 02: INTRO SEQUENCE (PANELS 4, 5, 6)                         -->
+      <!-- =================================================================== -->
+      <section id="intro" aria-label="Introduction Sequence" class="scroll-mt-20 mt-gutter-sm md:-mt-20 grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-stretch relative z-30">
+
+        <!-- PANEL 4 (BOTTOM-LEFT TALL VERTICAL PANEL): WAVING HERO + SPEECH BUBBLE BELOW -->
+        <div data-comic-panel="4" data-reveal="left" class="md:col-span-5 bg-paper p-gutter-xs comic-p4">
+          <div class="h-full min-h-[440px] md:min-h-[580px] bg-pitch-black comic-p4 relative overflow-hidden flex flex-col">
+            <div class="relative flex-1 min-h-[300px] md:min-h-[410px] pt-gutter-lg md:pt-14 bg-pitch-black overflow-hidden">
+              <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_waving_hero.jpg" alt="Illustration of Ritam Roy waving hello" class="w-full h-full object-cover object-top">
+            </div>
+            <!-- PROMINENT COMIC SPEECH BUBBLE BELOW IMAGE -->
+            <div data-stagger="bubble" style="--stagger-index: 2;" class="bg-pitch-black px-gutter-md pb-gutter-md pt-gutter-sm md:px-gutter-lg md:pb-gutter-lg flex justify-center">
+              <div class="relative w-full max-w-[380px] md:max-w-[440px] bg-paper text-ink border-4 border-ink rounded-lg px-gutter-lg py-gutter-md md:py-gutter-lg comic-shadow-cyan">
+                <svg aria-hidden="true" class="absolute -top-4 left-1/2 -translate-x-1/2 w-8 h-5 text-paper" viewBox="0 0 28 20" fill="none">
+                  <path d="M2 20 L14 2 L26 20 Z" fill="#FFFDF7" stroke="#141010" stroke-width="3.5" stroke-linejoin="round"></path>
+                  <path d="M3 20 H25" stroke="#FFFDF7" stroke-width="5"></path>
+                </svg>
+                <p data-design-text-token="headline-md" class="font-title text-headline-md text-ink text-center">
+                  Hey, it's Ritam Roy
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT STACKED COLUMN (PANELS 5 & 6) -->
+        <div class="md:col-span-7 flex flex-col gap-gutter-sm">
+
+          <!-- PANEL 5 (UPPER-RIGHT SLANTED PANEL): AI HOLOGRAM AVATAR + REVOLVING LOGOS -->
+          <div data-comic-panel="5" data-reveal="right" class="bg-paper p-gutter-xs comic-p5 flex-1">
+            <div class="h-full min-h-[290px] md:min-h-[340px] bg-pitch-black comic-p5 relative overflow-hidden">
+              <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_ai_holo_avatar.jpg" alt="Ritam Roy leaning against the frame holding out a holographic projection" class="w-full h-full object-cover object-right-top absolute inset-0">
+              <div class="absolute inset-0 halftone-dark pointer-events-none opacity-25"></div>
+
+              <!-- REVOLVING HOLOGRAPHIC LOGOS AROUND AVATAR'S HAND -->
+              <div data-stagger="detail" style="--stagger-index: 1;" aria-label="Revolving AI and design tool logos: Figma, Claude, Antigravity, Gemini" class="absolute left-[14%] sm:left-[22%] md:left-[25%] top-[42%] -translate-y-1/2 w-48 h-48 sm:w-56 sm:h-56 md:w-60 md:h-60 z-10 pointer-events-none">
+                <div class="absolute inset-4 rounded-full border-2 border-dashed border-cyan-burst/60 shadow-[0_0_26px_rgba(0,227,253,0.35)] holo-ring-reverse"></div>
+                <div class="absolute inset-9 rounded-full border border-magenta-burst/50 shadow-[0_0_18px_rgba(231,0,114,0.3)]"></div>
+
+                <div class="w-full h-full relative holo-orbit">
+                  <!-- FIGMA OFFICIAL LOGO (TOP) -->
+                  <div class="absolute top-0 left-1/2 -translate-x-1/2">
+                    <div class="holo-orbit-item w-11 h-11 rounded-md bg-pitch-black/90 border-2 border-cyan-burst shadow-[0_0_14px_rgba(0,227,253,0.55)] flex items-center justify-center p-2" title="Figma">
+                      <svg viewBox="0 0 38 57" class="w-full h-full" aria-label="Figma">
+                        <path d="M19 28.5A9.5 9.5 0 1 1 28.5 19 9.5 9.5 0 0 1 19 28.5Z" fill="#1ABCFE"></path>
+                        <path d="M9.5 47.5A9.5 9.5 0 0 1 19 38v9.5a9.5 9.5 0 0 1-9.5 0Z" fill="#0ACF83"></path>
+                        <path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19Z" fill="#FF7262"></path>
+                        <path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5Z" fill="#F24E1E"></path>
+                        <path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5Z" fill="#A259FF"></path>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- CLAUDE OFFICIAL LOGO (RIGHT) -->
+                  <div class="absolute right-0 top-1/2 -translate-y-1/2">
+                    <div class="holo-orbit-item w-11 h-11 rounded-md bg-pitch-black/90 border-2 border-magenta-burst shadow-[0_0_14px_rgba(231,0,114,0.55)] flex items-center justify-center p-2" title="Claude">
+                      <svg viewBox="0 0 24 24" class="w-full h-full" aria-label="Claude">
+                        <path d="M12 1.5l1.45 6.35L18.2 3.2l-2.65 5.95 6.45-1.15-5.3 3.7 5.8 3.05-6.5.65 3.6 5.45-5.2-3.85L12 22.5l-1.45-5.5-5.2 3.85 3.6-5.45-6.5-.65 5.8-3.05-5.3-3.7 6.45 1.15L5.8 3.2l4.75 4.65L12 1.5z" fill="#D97757"></path>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- GEMINI OFFICIAL LOGO (BOTTOM) -->
+                  <div class="absolute bottom-0 left-1/2 -translate-x-1/2">
+                    <div class="holo-orbit-item w-11 h-11 rounded-md bg-pitch-black/90 border-2 border-cyan-burst shadow-[0_0_14px_rgba(0,227,253,0.55)] flex items-center justify-center p-2" title="Gemini">
+                      <svg viewBox="0 0 24 24" class="w-full h-full" aria-label="Gemini">
+                        <defs>
+                          <linearGradient id="geminiGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#00E3FD"></stop>
+                            <stop offset="50%" stop-color="#4796E3"></stop>
+                            <stop offset="100%" stop-color="#9168C0"></stop>
+                          </linearGradient>
+                        </defs>
+                        <path d="M12 1C12 7.075 16.925 12 23 12C16.925 12 12 16.925 12 23C12 16.925 7.075 12 1 12C7.075 12 12 7.075 12 1Z" fill="url(#geminiGrad)"></path>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- ANTIGRAVITY OFFICIAL LOGO (LEFT) -->
+                  <div class="absolute left-0 top-1/2 -translate-y-1/2">
+                    <div class="holo-orbit-item w-11 h-11 rounded-md bg-pitch-black/90 border-2 border-magenta-burst shadow-[0_0_14px_rgba(231,0,114,0.55)] flex items-center justify-center p-2" title="Antigravity">
+                      <svg viewBox="0 0 24 24" class="w-full h-full" aria-label="Antigravity">
+                        <defs>
+                          <linearGradient id="agGrad" x1="2" y1="20" x2="22" y2="4" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#4285F4"></stop>
+                            <stop offset="55%" stop-color="#00E3FD"></stop>
+                            <stop offset="100%" stop-color="#E70072"></stop>
+                          </linearGradient>
+                        </defs>
+                        <path d="M12 2.5L3.5 20.5H8.2L12 12.2L15.8 20.5H20.5L12 2.5Z" fill="url(#agGrad)"></path>
+                        <path d="M8.5 16.5H15.5L12 12.8L8.5 16.5Z" fill="#FFFDF7"></path>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SPEECH BUBBLE: "I love playing with AI" -->
+              <div data-stagger="bubble" style="--stagger-index: 2;" class="absolute bottom-4 left-4 md:bottom-6 md:left-6 z-20 max-w-[270px] sm:max-w-[330px] md:max-w-[360px]">
+                <div class="relative bg-paper text-ink border-4 border-ink rounded-lg px-gutter-lg py-gutter-md comic-shadow-cyan">
+                  <svg aria-hidden="true" class="absolute -top-4 right-10 w-7 h-5 text-paper" viewBox="0 0 28 20" fill="none">
+                    <path d="M2 20 L18 2 L26 20 Z" fill="#FFFDF7" stroke="#141010" stroke-width="3.5" stroke-linejoin="round"></path>
+                    <path d="M3 20 H25" stroke="#FFFDF7" stroke-width="5"></path>
+                  </svg>
+                  <p data-design-text-token="headline-md" class="font-title text-headline-md text-ink">
+                    I love playing with AI
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 6 (LOWER-RIGHT HORIZONTAL PANEL): KEEN EYES FOR UX -->
+          <div data-comic-panel="6" data-reveal="right" class="bg-paper p-gutter-xs comic-p6">
+            <div class="bg-pitch-black text-paper comic-p6 relative overflow-hidden grid grid-cols-1 sm:grid-cols-12 items-center min-h-[180px] md:min-h-[200px]">
+              <div class="absolute inset-0 halftone-dark pointer-events-none opacity-25 z-10"></div>
+
+              <!-- LEFT SIDE: COMIC SPEECH BUBBLE -->
+              <div data-stagger="bubble" style="--stagger-index: 1;" class="sm:col-span-6 relative z-20 p-gutter-md flex items-center justify-center">
+                <div class="relative w-full bg-paper text-ink border-4 border-ink rounded-lg px-gutter-lg py-gutter-md comic-shadow-cyan">
+                  <p data-design-text-token="title-lg" class="font-title text-title-lg text-ink leading-snug">
+                    with a very keen eyes for USER EXPERIENCE
+                  </p>
+                  <svg aria-hidden="true" class="hidden sm:block absolute top-1/2 -right-4 -translate-y-1/2 w-5 h-6 text-paper" viewBox="0 0 20 24" fill="none">
+                    <path d="M0 2 L18 12 L0 22 Z" fill="#FFFDF7" stroke="#141010" stroke-width="3.5" stroke-linejoin="round"></path>
+                    <path d="M0 3 V21" stroke="#FFFDF7" stroke-width="5"></path>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- RIGHT SIDE: SIDEWAYS-GLANCING CHARACTER EYES -->
+              <div class="sm:col-span-6 relative h-44 sm:h-full min-h-[180px] md:min-h-[200px] overflow-hidden">
+                <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_comic_eyes_sideways.jpg" alt="Animated comic character eyes behind round glasses glancing sideways" class="w-full h-full object-cover object-center">
+                <div class="hidden sm:block absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-pitch-black to-transparent pointer-events-none"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- CHAPTER 03: CRAFT & EXECUTION ACTION SEQUENCE (PANELS 7 - 11)       -->
+      <!-- =================================================================== -->
+      <div id="action" class="scroll-mt-20">
+
+        <!-- ROW 4 (PANELS 7 & 8): WIDE LEFT + NARROW RIGHT RECTANGULAR PANELS -->
+        <section aria-label="Craft and Execution Sequence" class="mt-gutter-sm grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-stretch relative z-30">
+
+          <!-- PANEL 7 (LEFT WIDE RECTANGLE): STUDIO FACE-OFF WITH WIREFRAME MONOLITH -->
+          <div data-comic-panel="7" data-reveal="left" class="md:col-span-8 bg-paper p-gutter-xs comic-p7">
+            <div class="h-full min-h-[300px] md:min-h-[380px] bg-pitch-black comic-p7 relative overflow-hidden">
+              <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_ext_faceoff_07.jpg" alt="Ritam Roy facing a towering holographic UI wireframe monolith" class="absolute inset-0 w-full h-full object-cover object-center">
+              <div class="absolute inset-0 halftone-dark pointer-events-none opacity-25"></div>
+
+              <!-- STAGGERED COMIC SPEECH BUBBLES (UPPER-RIGHT) -->
+              <div class="absolute top-4 right-4 md:top-6 md:right-6 z-20 flex flex-col items-end gap-gutter-xs max-w-[230px] sm:max-w-[260px]">
+                <div data-stagger="sfx" style="--stagger-index: 1;" class="relative bg-paper text-ink border-4 border-ink rounded-full px-gutter-md py-gutter-xs comic-shadow-cyan">
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-ink uppercase">HMMM.</p>
+                </div>
+                <div data-stagger="bubble" style="--stagger-index: 2;" class="relative mr-gutter-lg bg-paper text-ink border-4 border-ink rounded-lg px-gutter-md py-gutter-sm comic-shadow-cyan">
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-ink">So... you design AND ship production code?</p>
+                  <svg aria-hidden="true" class="absolute -bottom-4 left-8 w-6 h-5 text-paper" viewBox="0 0 24 20" fill="none">
+                    <path d="M2 0 L12 18 L22 0 Z" fill="#FFFDF7" stroke="#141010" stroke-width="3.5" stroke-linejoin="round"></path>
+                    <path d="M3 0 H21" stroke="#FFFDF7" stroke-width="5"></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 8 (RIGHT TALL RECTANGLE): CONFIDENT CLOSE-UP PORTRAIT -->
+          <div data-comic-panel="8" data-reveal="right" class="md:col-span-4 bg-paper p-gutter-xs comic-p8">
+            <div class="h-full min-h-[300px] md:min-h-[380px] bg-pitch-black comic-p8 relative overflow-hidden">
+              <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_ext_portrait_08.jpg" alt="Close-up comic portrait of Ritam Roy with a confident smirk" class="absolute inset-0 w-full h-full object-cover object-top">
+              <div class="absolute inset-0 halftone-dark pointer-events-none opacity-25"></div>
+
+              <!-- PAIRED TOP SPEECH BUBBLES -->
+              <div class="absolute top-3 inset-x-3 md:top-4 md:inset-x-4 z-20 flex items-center justify-between gap-gutter-sm">
+                <div data-stagger="bubble" style="--stagger-index: 1;" class="relative bg-paper text-ink border-4 border-ink rounded-lg px-gutter-md py-gutter-sm comic-shadow-magenta">
+                  <p data-design-text-token="title-lg" class="font-title text-title-lg text-ink uppercase">I DO BOTH.</p>
+                  <svg aria-hidden="true" class="absolute -bottom-4 right-5 w-6 h-5 text-paper" viewBox="0 0 20 16" fill="none">
+                    <path d="M2 0 L10 14 L18 0 Z" fill="#FFFDF7" stroke="#141010" stroke-width="3" stroke-linejoin="round"></path>
+                    <path d="M3 0 H17" stroke="#FFFDF7" stroke-width="4"></path>
+                  </svg>
+                </div>
+                <div data-stagger="bubble" style="--stagger-index: 2;" class="relative bg-paper text-ink border-4 border-ink rounded-lg px-gutter-md py-gutter-sm comic-shadow-cyan">
+                  <p data-design-text-token="title-lg" class="font-title text-title-lg text-ink uppercase">WATCH THIS.</p>
+                  <svg aria-hidden="true" class="absolute -bottom-4 left-5 w-6 h-5 text-paper" viewBox="0 0 20 16" fill="none">
+                    <path d="M2 0 L10 14 L18 0 Z" fill="#FFFDF7" stroke="#141010" stroke-width="3" stroke-linejoin="round"></path>
+                    <path d="M3 0 H17" stroke="#FFFDF7" stroke-width="4"></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ROW 5 (PANEL 9): FULL-WIDTH SLANTED-BOTTOM ACTION STRIKE PANEL -->
+        <section aria-label="Kinetic Execution Strike" class="mt-gutter-sm relative z-40">
+          <div data-comic-panel="9" data-reveal="left" class="bg-paper p-gutter-xs comic-p9">
+            <div class="w-full min-h-[260px] md:min-h-[320px] bg-pitch-black comic-p9 relative overflow-hidden">
+              <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_ext_strike_09.jpg" alt="Ritam Roy shattering a holographic UI wall with a kinetic cyan energy strike" class="absolute inset-0 w-full h-full object-cover object-[50%_18%]">
+              <div class="absolute inset-0 halftone-dark pointer-events-none opacity-25"></div>
+
+              <!-- CENTERED IMPACT BUBBLE -->
+              <div data-stagger="sfx" style="--stagger-index: 1;" class="absolute top-6 left-[60%] -translate-x-1/2 md:top-8 md:left-[62%] z-20">
+                <div class="relative bg-paper text-ink border-4 border-ink rounded-full px-gutter-lg py-gutter-xs comic-shadow-yellow">
+                  <p data-design-text-token="headline-md" class="font-title text-headline-md text-ink uppercase">SHIPPED!</p>
+                  <svg aria-hidden="true" class="absolute -bottom-4 left-1/2 -translate-x-1/2 w-6 h-5 text-paper" viewBox="0 0 24 20" fill="none">
+                    <path d="M2 0 L12 18 L22 0 Z" fill="#FFFDF7" stroke="#141010" stroke-width="3.5" stroke-linejoin="round"></path>
+                    <path d="M3 0 H21" stroke="#FFFDF7" stroke-width="5"></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ROW 6 (PANEL 10): FULL-WIDTH DIAGONAL FINALE SPLASH PANEL -->
+        <section aria-label="Victorious Finale Splash" class="mt-gutter-sm md:-mt-16 relative z-50">
+          <div data-comic-panel="10" data-reveal="right" class="bg-paper p-gutter-xs comic-p10">
+            <div class="w-full min-h-[380px] md:min-h-[480px] bg-pitch-black comic-p10 relative overflow-hidden">
+              <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_ext_finale_10.jpg" alt="Ritam Roy standing victorious raising a glowing holographic design core" class="absolute inset-0 w-full h-full object-cover object-center">
+              <div class="absolute inset-0 halftone-dark pointer-events-none opacity-25"></div>
+
+              <!-- STAGGERED DOUBLE SPEECH BUBBLE (NEAR CHARACTER RIGHT) -->
+              <div class="absolute top-12 right-4 md:top-[28%] md:right-[18%] z-20 flex flex-col items-end gap-gutter-sm max-w-[320px] sm:max-w-[380px] md:max-w-[420px]">
+                <div data-stagger="bubble" style="--stagger-index: 1;" class="relative mr-gutter-xl bg-paper text-ink border-4 border-ink rounded-full px-gutter-lg py-gutter-sm comic-shadow-cyan">
+                  <p data-design-text-token="headline-md" class="font-title text-headline-md text-ink">Every pixel...</p>
+                </div>
+                <div data-stagger="bubble" style="--stagger-index: 2;" class="relative bg-paper text-ink border-4 border-ink rounded-full px-gutter-xl py-gutter-sm md:py-gutter-md comic-shadow-magenta">
+                  <p data-design-text-token="headline-md" class="font-title text-headline-md text-ink">...built to ship.</p>
+                  <svg aria-hidden="true" class="absolute -bottom-5 left-10 w-8 h-6 text-paper" viewBox="0 0 24 20" fill="none">
+                    <path d="M2 0 L12 18 L22 0 Z" fill="#FFFDF7" stroke="#141010" stroke-width="3.5" stroke-linejoin="round"></path>
+                    <path d="M3 0 H21" stroke="#FFFDF7" stroke-width="5"></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ROW 7 (PANEL 11): FULL-WIDTH CASE STUDIES INVITATION ROOFTOP PANEL -->
+        <section aria-label="Case Studies Invitation" class="mt-gutter-sm relative z-50">
+          <div data-comic-panel="11" data-reveal="left" class="bg-paper p-gutter-xs">
+            <div class="w-full min-h-[380px] md:min-h-[580px] bg-pitch-black relative overflow-hidden">
+              <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_ext_pointing_down_11.jpg" alt="Ritam Roy on an urban city rooftop pointing downwards toward his case studies" class="absolute inset-0 w-full h-full object-cover object-center">
+              <div class="absolute inset-0 halftone-dark pointer-events-none opacity-25"></div>
+
+              <!-- SPEECH BUBBLE EMERGING FROM CHARACTER -->
+              <div data-stagger="bubble" style="--stagger-index: 1;" class="absolute bottom-4 right-4 sm:bottom-auto sm:top-[22%] sm:right-[6%] z-20 max-w-[330px] sm:max-w-[440px] md:max-w-[540px]">
+                <div class="relative bg-paper text-ink border-4 border-ink rounded-lg px-gutter-lg py-gutter-md md:px-gutter-xl md:py-gutter-lg comic-shadow-cyan">
+                  <p data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-ink uppercase">
+                    Want to see my case studies?
+                  </p>
+                  <svg aria-hidden="true" class="hidden sm:block absolute top-1/2 -left-6 -translate-y-1/2 w-7 h-8 text-paper" viewBox="0 0 24 28" fill="none">
+                    <path d="M24 2 L2 14 L24 26 Z" fill="#FFFDF7" stroke="#141010" stroke-width="3.5" stroke-linejoin="round"></path>
+                    <path d="M24 3 V25" stroke="#FFFDF7" stroke-width="5"></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- CHAPTER 04: CASE STUDY PANELS (PANELS 12, 13, 14)                   -->
+      <!-- =================================================================== -->
+      <section id="case-studies" aria-label="Case Studies" class="scroll-mt-20 mt-gutter-sm flex flex-col gap-gutter-sm relative z-50">
+
+        <!-- PANEL 12: CASE STUDY 01 (FINTECH) -->
+        <article data-comic-panel="12" data-reveal="right" class="bg-paper p-gutter-xs case-panel-interactive">
+          <div class="w-full min-h-[280px] md:min-h-[360px] bg-pitch-black relative overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch">
+            <div class="absolute inset-0 halftone-dark pointer-events-none opacity-20"></div>
+
+            <!-- ARTWORK COLUMN -->
+            <div class="md:col-span-5 relative min-h-[230px] md:min-h-[360px] border-b-4 md:border-b-0 md:border-r-4 border-paper overflow-hidden">
+              <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/mission_01_fintech.jpg" alt="Fintech 2-tap mobile checkout comic screen mockup" class="w-full h-full object-cover object-center">
+              <div data-stagger="sfx" style="--stagger-index: 1;" class="absolute top-3 left-3 bg-caption-yellow text-on-caption-yellow border-2 border-ink px-gutter-sm py-gutter-xs comic-shadow-ink-sm">
+                <span class="font-label text-label-sm uppercase">ISSUE #01 • FINTECH</span>
+              </div>
+              <div data-stagger="sfx" style="--stagger-index: 1;" class="absolute bottom-3 right-3 bg-light-primary text-light-on-primary border-2 border-paper px-gutter-sm py-gutter-xs">
+                <span class="font-label text-label-sm uppercase">+42% CONVERSION</span>
+              </div>
+            </div>
+
+            <!-- NARRATIVE COLUMN -->
+            <div class="md:col-span-7 relative z-10 p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div data-stagger="bubble" style="--stagger-index: 2;" class="flex flex-col gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs bg-cyan-burst text-on-cyan-burst border-2 border-paper font-label text-label-sm uppercase">
+                    LEAD PRODUCT DESIGNER
+                  </span>
+                  <span class="font-label text-label-sm text-dark-on-surface-variant uppercase">
+                    8 WEEKS • IOS &amp; ANDROID
+                  </span>
+                </div>
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-paper spiderverse-title uppercase">
+                  2-TAP CHECKOUT RESCUE
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md mt-gutter-xs">
+                  <div class="bg-ink-surface border-2 border-paper/40 p-gutter-md rounded-sm">
+                    <p class="font-label text-label-sm text-magenta-burst uppercase mb-gutter-xs">THE PROBLEM</p>
+                    <p class="font-body text-body-md text-paper/90">
+                      First-time buyers faced 9 fragmented screens with hidden fee surprises, causing a 64% drop-off before confirming payment.
+                    </p>
+                  </div>
+                  <div class="bg-ink-surface border-2 border-paper/40 p-gutter-md rounded-sm">
+                    <p class="font-label text-label-sm text-cyan-burst uppercase mb-gutter-xs">THE OUTCOME</p>
+                    <p class="font-body text-body-md text-paper/90">
+                      Untangled checkout into a single-sheet biometric flow—cutting completion time from 3m 10s to 24s and lifting conversion +42%.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div data-stagger="detail" style="--stagger-index: 3;" class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t border-paper/20">
+                <span class="font-label text-label-sm text-caption-yellow uppercase">
+                  14 USABILITY SESSIONS • FIGMA PROTOTYPE → SHIPPED
+                </span>
+                <button type="button" data-open-issue="0" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary border-2 border-paper rounded-sm comic-shadow-cyan hover:translate-x-[2px] hover:translate-y-[2px] transition-transform duration-state-change cursor-pointer uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-burst">
+                  <span class="font-label text-label-lg">Open Issue #01</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_stories</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PANEL 13: CASE STUDY 02 (HEALTHCARE) -->
+        <article data-comic-panel="13" data-reveal="left" class="bg-paper p-gutter-xs case-panel-interactive">
+          <div class="w-full min-h-[280px] md:min-h-[360px] bg-pitch-black relative overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch">
+            <div class="absolute inset-0 halftone-dark pointer-events-none opacity-20"></div>
+
+            <!-- NARRATIVE COLUMN (LEFT ON DESKTOP FOR ALTERNATING RHYTHM) -->
+            <div class="md:col-span-7 order-2 md:order-1 relative z-10 p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div data-stagger="bubble" style="--stagger-index: 2;" class="flex flex-col gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs bg-magenta-burst text-on-magenta-burst border-2 border-paper font-label text-label-sm uppercase">
+                    SENIOR UX DESIGNER
+                  </span>
+                  <span class="font-label text-label-sm text-dark-on-surface-variant uppercase">
+                    10 WEEKS • WEB &amp; MOBILE
+                  </span>
+                </div>
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-paper spiderverse-title uppercase">
+                  PATIENT PULSE DASHBOARD
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md mt-gutter-xs">
+                  <div class="bg-ink-surface border-2 border-paper/40 p-gutter-md rounded-sm">
+                    <p class="font-label text-label-sm text-magenta-burst uppercase mb-gutter-xs">THE PROBLEM</p>
+                    <p class="font-body text-body-md text-paper/90">
+                      Patients felt overwhelmed by clinical terminology and dense charts, abandoning their daily recovery log after week one.
+                    </p>
+                  </div>
+                  <div class="bg-ink-surface border-2 border-paper/40 p-gutter-md rounded-sm">
+                    <p class="font-label text-label-sm text-cyan-burst uppercase mb-gutter-xs">THE OUTCOME</p>
+                    <p class="font-body text-body-md text-paper/90">
+                      Translated jargon into plain-language daily habit rings—cutting drop-off by 38% and reaching a 4.8/5 clarity score.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div data-stagger="detail" style="--stagger-index: 3;" class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t border-paper/20">
+                <span class="font-label text-label-sm text-caption-yellow uppercase">
+                  8 NURSES &amp; 12 PATIENTS SHADOWED • PILOT CLINICS
+                </span>
+                <button type="button" data-open-issue="1" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm bg-cyan-burst text-on-cyan-burst border-2 border-paper rounded-sm comic-shadow-magenta hover:translate-x-[2px] hover:translate-y-[2px] transition-transform duration-state-change cursor-pointer uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-magenta-burst">
+                  <span class="font-label text-label-lg">Open Issue #02</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_stories</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- ARTWORK COLUMN -->
+            <div class="md:col-span-5 order-1 md:order-2 relative min-h-[230px] md:min-h-[360px] border-b-4 md:border-b-0 md:border-l-4 border-paper overflow-hidden">
+              <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/mission_02_health.jpg" alt="Healthcare patient pulse dashboard comic UI mockup" class="w-full h-full object-cover object-center">
+              <div data-stagger="sfx" style="--stagger-index: 1;" class="absolute top-3 left-3 bg-caption-yellow text-on-caption-yellow border-2 border-ink px-gutter-sm py-gutter-xs comic-shadow-ink-sm">
+                <span class="font-label text-label-sm uppercase">ISSUE #02 • HEALTHCARE</span>
+              </div>
+              <div data-stagger="sfx" style="--stagger-index: 1;" class="absolute bottom-3 right-3 bg-magenta-burst text-on-magenta-burst border-2 border-paper px-gutter-sm py-gutter-xs">
+                <span class="font-label text-label-sm uppercase">-38% DROP-OFF</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PANEL 14: CASE STUDY 03 (SAAS DESIGN SYSTEM) -->
+        <article data-comic-panel="14" data-reveal="right" class="bg-paper p-gutter-xs case-panel-interactive">
+          <div class="w-full min-h-[280px] md:min-h-[360px] bg-pitch-black relative overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch">
+            <div class="absolute inset-0 halftone-dark pointer-events-none opacity-20"></div>
+
+            <!-- ARTWORK COLUMN -->
+            <div class="md:col-span-5 relative min-h-[230px] md:min-h-[360px] border-b-4 md:border-b-0 md:border-r-4 border-paper overflow-hidden">
+              <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/mission_03_collab.jpg" alt="Multiplayer collaborative design system canvas comic illustration" class="w-full h-full object-cover object-center">
+              <div data-stagger="sfx" style="--stagger-index: 1;" class="absolute top-3 left-3 bg-caption-yellow text-on-caption-yellow border-2 border-ink px-gutter-sm py-gutter-xs comic-shadow-ink-sm">
+                <span class="font-label text-label-sm uppercase">ISSUE #03 • SAAS COLLAB</span>
+              </div>
+              <div data-stagger="sfx" style="--stagger-index: 1;" class="absolute bottom-3 right-3 bg-cyan-burst text-on-cyan-burst border-2 border-ink px-gutter-sm py-gutter-xs">
+                <span class="font-label text-label-sm uppercase">3.2X HANDOFF</span>
+              </div>
+            </div>
+
+            <!-- NARRATIVE COLUMN -->
+            <div class="md:col-span-7 relative z-10 p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div data-stagger="bubble" style="--stagger-index: 2;" class="flex flex-col gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs bg-caption-yellow text-on-caption-yellow border-2 border-ink font-label text-label-sm uppercase">
+                    DESIGN SYSTEMS LEAD
+                  </span>
+                  <span class="font-label text-label-sm text-dark-on-surface-variant uppercase">
+                    12 WEEKS • WEB APP
+                  </span>
+                </div>
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-paper spiderverse-title uppercase">
+                  LIVE CANVAS DESIGN SYSTEM
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md mt-gutter-xs">
+                  <div class="bg-ink-surface border-2 border-paper/40 p-gutter-md rounded-sm">
+                    <p class="font-label text-label-sm text-magenta-burst uppercase mb-gutter-xs">THE PROBLEM</p>
+                    <p class="font-body text-body-md text-paper/90">
+                      Designers and engineers maintained separate component libraries, causing visual drift and slow QA cycles before every release.
+                    </p>
+                  </div>
+                  <div class="bg-ink-surface border-2 border-paper/40 p-gutter-md rounded-sm">
+                    <p class="font-label text-label-sm text-cyan-burst uppercase mb-gutter-xs">THE OUTCOME</p>
+                    <p class="font-body text-body-md text-paper/90">
+                      Audited 180 screens, unified 40+ semantic token components across 4 squads, and cut handoff time by 3.2x.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div data-stagger="detail" style="--stagger-index: 3;" class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t border-paper/20">
+                <span class="font-label text-label-sm text-caption-yellow uppercase">
+                  40+ COMPONENTS • 4 PRODUCT SQUADS • LIVE TOKENS
+                </span>
+                <button type="button" data-open-issue="2" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm bg-magenta-burst text-on-magenta-burst border-2 border-paper rounded-sm comic-shadow-yellow hover:translate-x-[2px] hover:translate-y-[2px] transition-transform duration-state-change cursor-pointer uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-caption-yellow">
+                  <span class="font-label text-label-lg">Open Issue #03</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_stories</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- CHAPTER 05 (PANEL 15): LARGE DIAMOND PERSONAL INFO & ABOUT ME PANEL -->
+    <!-- =================================================================== -->
+    <section id="about-me" aria-label="About Ritam Roy and Contact" class="scroll-mt-20 w-full max-w-7xl mx-auto px-gutter-md md:px-gutter-lg pb-gutter-xl relative z-50">
+      <div data-comic-panel="15" data-reveal="left" class="bg-paper px-gutter-xs py-gutter-xs md:px-gutter-sm md:py-gutter-xs comic-p15">
+        <div class="w-full min-h-[520px] md:min-h-[680px] bg-pitch-black comic-p15 relative overflow-hidden flex items-center justify-center">
+          <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_full_portrait.jpg" alt="Full portrait illustration of Ritam Roy holding a glowing stylus surrounded by holographic UI panels" class="absolute inset-0 w-full h-full object-cover object-top opacity-30">
+          <div class="absolute inset-0 bg-gradient-to-b from-pitch-black/75 via-pitch-black/80 to-pitch-black/90 pointer-events-none"></div>
+          <div class="absolute inset-0 halftone-dark pointer-events-none opacity-25"></div>
+
+          <!-- CENTERED SAFE-ZONE CONTENT INSIDE THE DIAMOND -->
+          <div class="relative z-10 w-full max-w-[340px] sm:max-w-[440px] md:max-w-[520px] px-gutter-md py-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+            <span data-stagger="sfx" style="--stagger-index: 1;" class="inline-block px-gutter-md py-gutter-xs bg-caption-yellow text-on-caption-yellow border-2 border-ink rounded-sm comic-shadow-cyan font-label text-label-sm uppercase">
+              ISSUE CREDITS • ABOUT RITAM ROY
+            </span>
+
+            <h2 data-stagger="bubble" style="--stagger-index: 2;" data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-paper spiderverse-title uppercase">
+              DESIGNER. BUILDER. STORYTELLER.
+            </h2>
+
+            <p data-stagger="bubble" style="--stagger-index: 2;" data-design-text-token="body-lg" class="font-body text-body-md md:text-body-lg text-paper/95">
+              I'm Ritam Roy—a UI/UX designer who pairs sharp product intuition with AI prototyping and clean frontend engineering to ship experiences that feel alive.
+            </p>
+
+            <div data-stagger="detail" style="--stagger-index: 3;" class="flex flex-wrap items-center justify-center gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs bg-ink-surface border border-cyan-burst text-cyan-burst font-label text-label-sm uppercase rounded-sm">FIGMA</span>
+              <span class="px-gutter-sm py-gutter-xs bg-ink-surface border border-magenta-burst text-paper font-label text-label-sm uppercase rounded-sm">DESIGN SYSTEMS</span>
+              <span class="px-gutter-sm py-gutter-xs bg-ink-surface border border-caption-yellow text-caption-yellow font-label text-label-sm uppercase rounded-sm">AI PROTOTYPING</span>
+              <span class="px-gutter-sm py-gutter-xs bg-ink-surface border border-paper/60 text-paper font-label text-label-sm uppercase rounded-sm">HTML / CSS / JS</span>
+            </div>
+
+            <div data-stagger="detail" style="--stagger-index: 3;" class="flex flex-wrap items-center justify-center gap-gutter-sm pt-gutter-xs">
+              <button type="button" data-open-signal class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary border-2 border-paper rounded-sm comic-shadow-cyan hover:translate-x-[2px] hover:translate-y-[2px] transition-transform duration-state-change cursor-pointer uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-burst">
+                <span class="font-label text-label-lg">Send a Signal</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+              </button>
+              <a href="https://github.com/ritamk18" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-paper text-ink border-2 border-ink rounded-sm comic-shadow-magenta hover:translate-x-[2px] hover:translate-y-[2px] transition-transform duration-state-change uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-magenta-burst">
+                <span class="font-label text-label-lg">GitHub</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPACT CLOSING COLOPHON -->
+    <footer class="border-t-2 border-paper/20 py-gutter-md px-gutter-md text-center">
+      <p class="font-label text-label-sm text-dark-on-surface-variant uppercase">
+        RITAM ROY • SPIDER-VERSE BLACK EDITION • TO BE CONTINUED...
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- CASE-STUDY ISSUE READER MODAL -->
+  <dialog id="issue-modal" aria-labelledby="issue-modal-title" aria-describedby="issue-modal-meta" class="w-[95vw] max-w-4xl bg-paper text-ink border-4 border-ink rounded-none comic-shadow-magenta p-0 overflow-hidden">
+    <header class="flex items-start justify-between gap-gutter-md p-gutter-md md:p-gutter-lg bg-caption-yellow text-on-caption-yellow border-b-4 border-ink">
+      <div>
+        <h2 id="issue-modal-title" data-design-text-token="headline-md" class="font-title text-headline-md uppercase">ISSUE #01: 2-TAP CHECKOUT RESCUE</h2>
+        <p id="issue-modal-meta" data-design-text-token="label-sm" class="font-label text-label-sm uppercase">ROLE • TIMELINE • OUTCOME</p>
+      </div>
+      <button id="close-issue-modal" type="button" aria-label="Close issue reader" class="inline-flex items-center justify-center w-10 h-10 bg-paper text-ink border-2 border-ink rounded-sm hover:bg-cyan-burst cursor-pointer">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="p-gutter-md md:p-gutter-lg max-h-[75vh] overflow-y-auto flex flex-col gap-gutter-md bg-paper">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+        <div class="md:col-span-7 border-4 border-ink bg-paper overflow-hidden">
+          <div class="bg-ink text-paper px-gutter-md py-gutter-xs font-label text-label-sm uppercase">PANEL A • KEY SCREEN</div>
+          <img id="issue-modal-img" src="assets/images/mission_01_fintech.jpg" alt="Case study screen preview" class="w-full h-56 object-cover">
+        </div>
+        <div class="md:col-span-5 border-4 border-ink bg-paper p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div>
+            <span class="inline-block px-gutter-sm py-gutter-xs bg-cyan-burst text-on-cyan-burst border-2 border-ink font-label text-label-sm uppercase mb-gutter-sm">PANEL B • OUTCOME</span>
+            <p id="issue-modal-metric" data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-primary uppercase">+42% CONVERSION</p>
+          </div>
+          <p id="issue-modal-outcome" data-design-text-token="body-md" class="font-body text-body-md text-ink"></p>
+        </div>
+        <div class="md:col-span-6 border-4 border-ink bg-paper p-gutter-md">
+          <span class="inline-block px-gutter-sm py-gutter-xs bg-light-primary text-light-on-primary border-2 border-ink font-label text-label-sm uppercase mb-gutter-sm">PANEL C • THE PROBLEM</span>
+          <p id="issue-modal-problem" data-design-text-token="body-md" class="font-body text-body-md text-ink"></p>
+        </div>
+        <div class="md:col-span-6 border-4 border-ink bg-paper p-gutter-md">
+          <span class="inline-block px-gutter-sm py-gutter-xs bg-magenta-burst text-on-magenta-burst border-2 border-ink font-label text-label-sm uppercase mb-gutter-sm">PANEL D • MY PROCESS</span>
+          <p id="issue-modal-process" data-design-text-token="body-md" class="font-body text-body-md text-ink"></p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="p-gutter-md border-t-4 border-ink bg-paper flex flex-wrap items-center justify-between gap-gutter-sm">
+      <button id="modal-prev-issue" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-paper text-ink border-2 border-ink rounded-sm hover:bg-cyan-burst cursor-pointer uppercase">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Prev Issue</span>
+      </button>
+      <button id="modal-next-issue" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-light-primary text-light-on-primary border-2 border-ink rounded-sm hover:opacity-95 cursor-pointer uppercase">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Next Issue</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- CONTACT SIGNAL MODAL -->
+  <dialog id="signal-modal" aria-labelledby="signal-modal-title" class="w-[95vw] max-w-lg bg-paper text-ink border-4 border-ink rounded-none comic-shadow-cyan p-0 overflow-hidden">
+    <header class="flex items-center justify-between gap-gutter-md p-gutter-md bg-caption-yellow text-on-caption-yellow border-b-4 border-ink">
+      <h2 id="signal-modal-title" class="font-title text-headline-md uppercase">SEND A HERO SIGNAL</h2>
+      <button id="close-signal-modal" type="button" aria-label="Close contact dialog" class="inline-flex items-center justify-center w-9 h-9 bg-paper text-ink border-2 border-ink rounded-sm hover:bg-cyan-burst cursor-pointer">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <form id="signal-form" class="p-gutter-lg flex flex-col gap-gutter-md bg-paper">
+      <div>
+        <label for="signal-name" class="block font-label text-label-sm uppercase mb-gutter-xs">YOUR NAME</label>
+        <input id="signal-name" type="text" required placeholder="Peter B. Parker" class="w-full px-gutter-md py-gutter-sm bg-paper text-ink border-2 border-ink rounded-sm font-body text-body-md focus:outline-none focus:border-light-primary">
+      </div>
+      <div>
+        <label for="signal-email" class="block font-label text-label-sm uppercase mb-gutter-xs">EMAIL</label>
+        <input id="signal-email" type="email" required placeholder="you@studio.com" class="w-full px-gutter-md py-gutter-sm bg-paper text-ink border-2 border-ink rounded-sm font-body text-body-md focus:outline-none focus:border-light-primary">
+      </div>
+      <div>
+        <label for="signal-brief" class="block font-label text-label-sm uppercase mb-gutter-xs">MISSION BRIEF</label>
+        <textarea id="signal-brief" rows="3" required placeholder="Tell me about your product, design challenge, or role..." class="w-full px-gutter-md py-gutter-sm bg-paper text-ink border-2 border-ink rounded-sm font-body text-body-md focus:outline-none focus:border-light-primary"></textarea>
+      </div>
+      <p id="signal-feedback" hidden class="p-gutter-sm bg-cyan-burst text-on-cyan-burst border-2 border-ink font-label text-label-sm uppercase"></p>
+      <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary border-2 border-ink rounded-sm comic-shadow-ink-sm hover:translate-x-[2px] hover:translate-y-[2px] transition-transform duration-state-change cursor-pointer uppercase">
+        <span class="font-label text-label-lg">Transmit Signal</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+      </button>
+    </form>
+  </dialog>
+</body>
+</html>

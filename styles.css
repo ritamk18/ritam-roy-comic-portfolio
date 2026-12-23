@@ -1,0 +1,249 @@
+/* ==========================================================================
+   Spider-Verse Comic Portfolio — Black Edition Stylesheet
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #000000;
+  color: #FFFDF7;
+  overflow-x: clip;
+}
+
+.page-shell {
+  overflow-x: clip;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Comic Offset Shadows on Dark Canvas */
+.comic-shadow-cyan {
+  box-shadow: 6px 6px 0px #00E3FD;
+}
+
+.comic-shadow-magenta {
+  box-shadow: 6px 6px 0px #E70072;
+}
+
+.comic-shadow-yellow {
+  box-shadow: 6px 6px 0px #FFE600;
+}
+
+.comic-shadow-paper-sm {
+  box-shadow: 3px 3px 0px #FFFDF7;
+}
+
+.comic-shadow-ink-sm {
+  box-shadow: 3px 3px 0px #141010;
+}
+
+/* Spider-Verse CMYK Misregistration */
+.spiderverse-title {
+  text-shadow: -3px 2px 0px #00E3FD, 3px -2px 0px #E70072;
+}
+
+.comic-sfx {
+  -webkit-text-stroke: 2.5px #141010;
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0px #141010, -2px -1px 0px #00E3FD, 6px 6px 0px #E70072;
+  letter-spacing: 0.04em;
+}
+
+/* Exact Comic Panel Clip-Path Geometry (Desktop) */
+@media (min-width: 768px) {
+  .comic-p1 { clip-path: polygon(0 0, 100% 0, 100% 82%, 0 100%); }
+  .comic-p2 { clip-path: polygon(0 0, 100% 0, 100% 58%, 0 82%); }
+  .comic-p3 { clip-path: polygon(0 16%, 100% 0%, 100% 84%, 0 100%); }
+  .comic-p4 { clip-path: polygon(0 14%, 100% 5%, 100% 100%, 0 100%); }
+  .comic-p5 { clip-path: polygon(0 12%, 100% 0%, 100% 100%, 0 100%); }
+  .comic-p6 { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  .comic-p7 { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  .comic-p8 { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  .comic-p9 { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 82%); }
+  .comic-p10 { clip-path: polygon(0 0, 100% 18%, 100% 100%, 0 100%); }
+  .comic-p15 { clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); }
+}
+
+/* Mobile-friendly diamond/chamfered cut for Panel 15 so content never clips */
+@media (max-width: 767px) {
+  .comic-p15 {
+    clip-path: polygon(8% 0%, 92% 0%, 100% 8%, 100% 92%, 92% 100%, 8% 100%, 0% 92%, 0% 8%);
+  }
+}
+
+/* Halftone Print Textures */
+.halftone-dark {
+  background-image: radial-gradient(rgba(255, 253, 247, 0.14) 1.2px, transparent 1.2px);
+  background-size: 8px 8px;
+}
+
+.halftone-light {
+  background-image: radial-gradient(rgba(20, 16, 16, 0.14) 1.2px, transparent 1.2px);
+  background-size: 8px 8px;
+}
+
+/* Hologram Orbit Animations (Panel 5) */
+@keyframes holoSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes holoCounterSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.holo-orbit {
+  animation: holoSpin 10s linear infinite;
+}
+
+.holo-orbit-item {
+  animation: holoCounterSpin 10s linear infinite;
+}
+
+.holo-ring-reverse {
+  animation: holoCounterSpin 16s linear infinite;
+}
+
+/* ==========================================================================
+   Scroll-Driven Comic Panel Reveal & Staggered Drawn-In Sequences
+   ========================================================================== */
+
+.js-animations [data-comic-panel] {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    opacity 540ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 580ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.js-animations [data-comic-panel][data-reveal="left"] {
+  transform: translate3d(-64px, 14px, 0);
+}
+
+.js-animations [data-comic-panel][data-reveal="right"] {
+  transform: translate3d(64px, 14px, 0);
+}
+
+.js-animations [data-comic-panel].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Staggered inner elements: drawn-in / inked-in sequence per panel */
+.js-animations [data-comic-panel] [data-stagger] {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 460ms cubic-bezier(0.2, 0.9, 0.25, 1.12);
+  transition-delay: calc(var(--stagger-index, 0) * 120ms + 130ms);
+}
+
+.js-animations [data-comic-panel] [data-stagger="art"] {
+  transform: scale(1.04);
+  transition:
+    opacity 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 640ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: 80ms;
+}
+
+.js-animations [data-comic-panel] [data-stagger="sfx"] {
+  transform: translate3d(0, 14px, 0) scale(0.86) rotate(-4deg);
+}
+
+.js-animations [data-comic-panel] [data-stagger="bubble"] {
+  transform: translate3d(0, 18px, 0) scale(0.94);
+}
+
+.js-animations [data-comic-panel] [data-stagger="detail"] {
+  transform: translate3d(0, 16px, 0);
+}
+
+.js-animations [data-comic-panel].is-revealed [data-stagger] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Subtle comic panel hover lift for interactive case studies */
+.case-panel-interactive {
+  transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.case-panel-interactive:hover {
+  transform: translate3d(-2px, -2px, 0);
+}
+
+/* Nav active state */
+.nav-pill.is-active {
+  background-color: #FFE600;
+  color: #141010;
+  box-shadow: 3px 3px 0px #00E3FD;
+}
+
+/* Modal dialog backdrop & open animation */
+dialog::backdrop {
+  background: rgba(20, 16, 16, 0.86);
+  backdrop-filter: blur(4px);
+}
+
+dialog[open] {
+  animation: modalPop 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Respect prefers-reduced-motion: show panels immediately without sliding */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .js-animations [data-comic-panel],
+  .js-animations [data-comic-panel][data-reveal="left"],
+  .js-animations [data-comic-panel][data-reveal="right"],
+  .js-animations [data-comic-panel] [data-stagger],
+  .js-animations [data-comic-panel] [data-stagger="art"],
+  .js-animations [data-comic-panel] [data-stagger="sfx"],
+  .js-animations [data-comic-panel] [data-stagger="bubble"],
+  .js-animations [data-comic-panel] [data-stagger="detail"],
+  .holo-orbit,
+  .holo-orbit-item,
+  .holo-ring-reverse,
+  dialog[open] {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
