@@ -4,16 +4,42 @@
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // -------------------------------------------------------------------------
-  // 1. Initial Black Screen Intro + Top 3 Panels Assemble (Right -> Left -> Right)
-  //    Then Scroll-Triggered Reveals for Panels 4-15
+  // 1. Initial Black Screen Intro + Multi-Directional Section Assembly
+  //    - Hero (1-3): Right -> Left -> Right
+  //    - Intro (4-6): Left -> Right -> Left
+  //    - Action (7-11): Left -> Right -> Left -> Right -> Left
+  //    - Case Studies / Work (12-14): Right -> Left -> Right
+  //    - About Me (15): Left
   // -------------------------------------------------------------------------
   const panels = Array.from(document.querySelectorAll('[data-comic-panel]'));
-  const assemblyPanels = [
-    document.querySelector('[data-comic-panel="1"]'),
-    document.querySelector('[data-comic-panel="2"]'),
-    document.querySelector('[data-comic-panel="3"]'),
-  ].filter(Boolean);
+  const getPanel = (num) => document.querySelector(`[data-comic-panel="${num}"]`);
+
+  const sectionAssemblies = {
+    'hero-sequence': {
+      panels: [1, 2, 3].map(getPanel).filter(Boolean),
+      delays: [520, 880, 1240],
+    },
+    intro: {
+      panels: [4, 5, 6].map(getPanel).filter(Boolean),
+      delays: [120, 360, 580],
+    },
+    action: {
+      panels: [7, 8, 9, 10, 11].map(getPanel).filter(Boolean),
+      delays: [120, 340, 560, 760, 960],
+    },
+    'case-studies': {
+      panels: [12, 13, 14].map(getPanel).filter(Boolean),
+      delays: [120, 380, 640],
+    },
+    'about-me': {
+      panels: [15].map(getPanel).filter(Boolean),
+      delays: [160],
+    },
+  };
+
+  const assemblyPanels = sectionAssemblies['hero-sequence'].panels;
   const scrollPanels = panels.filter((panel) => !assemblyPanels.includes(panel));
+  let activeTimers = [];
 
   function revealPanel(panel) {
     if (panel) {
@@ -25,30 +51,64 @@
     panels.forEach(revealPanel);
   }
 
+  function runSectionAssembly(sectionId, initialDelayOffset) {
+    const group = sectionAssemblies[sectionId];
+    if (!group || prefersReducedMotion.matches) return;
+
+    group.panels.forEach((panel) => panel.classList.remove('is-revealed'));
+    // Force layout flush so the reset off-screen state is committed before sliding in
+    void document.body.offsetWidth;
+
+    group.panels.forEach((panel, index) => {
+      const delay = (group.delays[index] ?? 120 + index * 240) + (initialDelayOffset || 0);
+      const timerId = window.setTimeout(() => {
+        revealPanel(panel);
+      }, delay);
+      activeTimers.push(timerId);
+    });
+  }
+
   if (prefersReducedMotion.matches || !('IntersectionObserver' in window)) {
     revealAllImmediately();
   } else {
     // Phase A: Pause briefly on the blank black screen showing ONLY the header bar,
     // then assemble the top 3 panels in sequence: Right (1) -> Left (2) -> Right (3).
-    const assemblyTimingsMs = [520, 880, 1240];
-    const assemblyTimers = [];
-
-    assemblyPanels.forEach((panel, index) => {
-      const delay = assemblyTimingsMs[index] ?? 520 + index * 360;
+    sectionAssemblies['hero-sequence'].panels.forEach((panel, index) => {
+      const delay = sectionAssemblies['hero-sequence'].delays[index];
       const timerId = window.setTimeout(() => {
         revealPanel(panel);
       }, delay);
-      assemblyTimers.push(timerId);
+      activeTimers.push(timerId);
     });
 
-    // Phase B: Observe panels 4-15 only after the initial black-screen beat
-    // so tall viewports don't bypass the dramatic black-screen header intro.
+    // Phase B: Scroll-triggered assembly for Intro, Action, Case Studies, and About Me.
+    // Paired spread panels (4->5->6 and 7->8) assemble together when their lead panel enters.
+    const pairedTriggers = new Map([
+      ['4', [getPanel(5), getPanel(6)]],
+      ['7', [getPanel(8)]],
+    ]);
+
     const panelObserver = new IntersectionObserver(
       (entries, observer) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            revealPanel(entry.target);
-            observer.unobserve(entry.target);
+            const target = entry.target;
+            revealPanel(target);
+            observer.unobserve(target);
+
+            const panelId = target.getAttribute('data-comic-panel');
+            const partners = pairedTriggers.get(panelId);
+            if (partners) {
+              partners.forEach((partner, idx) => {
+                if (partner && !partner.classList.contains('is-revealed')) {
+                  const t = window.setTimeout(() => {
+                    revealPanel(partner);
+                    observer.unobserve(partner);
+                  }, 220 * (idx + 1));
+                  activeTimers.push(t);
+                }
+              });
+            }
           }
         });
       },
@@ -63,12 +123,23 @@
         panelObserver.observe(panel);
       });
     }, 1150);
+    activeTimers.push(observerStartTimer);
+
+    // Phase C: Re-assemble any section cleanly when clicking its header shortcut button
+    document.querySelectorAll('[data-nav-section]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const targetId = link.getAttribute('data-nav-section');
+        if (!targetId || !sectionAssemblies[targetId]) return;
+        const offset = targetId === 'hero-sequence' ? 0 : 260;
+        runSectionAssembly(targetId, offset);
+      });
+    });
 
     // Fallback: if OS reduced-motion is enabled dynamically while open
     prefersReducedMotion.addEventListener('change', (e) => {
       if (e.matches) {
-        assemblyTimers.forEach((id) => window.clearTimeout(id));
-        window.clearTimeout(observerStartTimer);
+        activeTimers.forEach((id) => window.clearTimeout(id));
+        activeTimers = [];
         panelObserver.disconnect();
         revealAllImmediately();
       }

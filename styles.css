@@ -210,11 +210,11 @@ body {
 }
 
 .js-animations [data-comic-panel][data-reveal="left"] {
-  transform: translate3d(-110px, 18px, 0) scale(0.95) rotate(-1.5deg);
+  transform: translate3d(-130px, 20px, 0) scale(0.94) rotate(-2deg);
 }
 
 .js-animations [data-comic-panel][data-reveal="right"] {
-  transform: translate3d(110px, 18px, 0) scale(0.95) rotate(1.5deg);
+  transform: translate3d(130px, 20px, 0) scale(0.94) rotate(2deg);
 }
 
 /* Stronger entrance sweep for the top 3 assembling hero panels */
@@ -228,6 +228,10 @@ body {
 
 .js-animations [data-comic-panel="3"][data-reveal="right"] {
   transform: translate3d(150px, 28px, 0) scale(0.95) rotate(1.5deg);
+}
+
+.js-animations [data-comic-panel="15"][data-reveal="left"] {
+  transform: translate3d(-140px, 28px, 0) scale(0.92) rotate(-2.5deg);
 }
 
 .js-animations [data-comic-panel].is-revealed {
@@ -343,6 +347,7 @@ dialog[open] {
   .js-animations [data-comic-panel="1"][data-reveal="right"],
   .js-animations [data-comic-panel="2"][data-reveal="left"],
   .js-animations [data-comic-panel="3"][data-reveal="right"],
+  .js-animations [data-comic-panel="15"][data-reveal="left"],
   .js-animations [data-comic-panel] [data-stagger],
   .js-animations [data-comic-panel] [data-stagger="art"],
   .js-animations [data-comic-panel] [data-stagger="sfx"],
