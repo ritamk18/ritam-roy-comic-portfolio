@@ -214,6 +214,44 @@
   window.addEventListener('resize', updateScrollProgress, { passive: true });
   updateScrollProgress();
 
+  // Keep Panel 5's revolving holographic logos locked to the character's palm
+  // across desktop, tablet, and mobile object-right-top image scaling.
+  function positionPalmOrbit() {
+    const img = document.getElementById('panel5-holo-img');
+    const orbit = document.getElementById('palm-holo-orbit');
+    if (!img || !orbit || !orbit.parentElement) return;
+
+    const container = orbit.parentElement;
+    const cw = container.clientWidth;
+    const ch = container.clientHeight;
+    if (!cw || !ch) return;
+
+    const natW = img.naturalWidth || 1600;
+    const natH = img.naturalHeight || 900;
+    const scale = Math.max(cw / natW, ch / natH);
+    const renderedW = natW * scale;
+    const renderedH = natH * scale;
+
+    // object-right-top anchors image right edge to cw and top edge to 0
+    const offsetX = cw - renderedW;
+    const palmX = offsetX + renderedW * 0.59;
+    const palmY = renderedH * 0.41;
+
+    orbit.style.left = `${palmX}px`;
+    orbit.style.top = `${palmY}px`;
+  }
+
+  const panel5Img = document.getElementById('panel5-holo-img');
+  if (panel5Img) {
+    if (panel5Img.complete) {
+      positionPalmOrbit();
+    } else {
+      panel5Img.addEventListener('load', positionPalmOrbit, { once: true });
+    }
+  }
+  window.addEventListener('resize', positionPalmOrbit, { passive: true });
+  requestAnimationFrame(positionPalmOrbit);
+
   const navLinks = Array.from(document.querySelectorAll('[data-nav-section]'));
   const sections = navLinks
     .map((link) => {
