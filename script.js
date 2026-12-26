@@ -297,17 +297,17 @@
   // -------------------------------------------------------------------------
   const issues = [
     {
-      title: 'ISSUE #01: 2-TAP CHECKOUT RESCUE',
-      meta: 'ROLE: LEAD PRODUCT DESIGNER • TIMELINE: 8 WEEKS • PLATFORM: IOS & ANDROID',
-      img: 'assets/images/mission_01_fintech.jpg',
-      alt: 'Fintech 2-tap mobile checkout comic screen mockup',
-      metric: '+42% CONVERSION',
+      title: 'ISSUE #01: MEJORA — HABIT TRACKER',
+      meta: 'ROLE: PRODUCT & UX/UI • 15-PAGE PDF CASE STUDY • 35 SCREENS',
+      img: 'assets/images/mission_01_mejora_thumb.jpg',
+      alt: 'Mejora Habit Tracker Hi-Fi mobile screens showing onboarding, 12-day streak home, and weekly statistics',
+      metric: '35 SCREENS • 15 PAGES',
       outcome:
-        'Reduced checkout time from 3m 10s to 24 seconds, lifting mobile completion by +42% and cutting support tickets by 28%.',
+        'Replaces harsh all-or-nothing streak resets with forgiving Habit Strength scoring, 14-week consistency heatmaps, mood tracking, focus locks, and peer habit collabs.',
       problem:
-        'First-time buyers faced 9 fragmented screens with hidden fee surprises, causing a 64% drop-off before confirming payment.',
+        'Busy students and young professionals abandon self-improvement goals due to competing schedules, phone distractions, rigid streak resets, and lack of grounded peer accountability.',
       process:
-        'Ran 14 moderated usability sessions, mapped friction points, and prototyped a single-sheet biometric confirmation flow in Figma.',
+        'Conducted 6 qualitative interviews, defined persona Victor, audited 4 top Play Store competitors (4.7★), synthesized 9 concepts into a full Site Map, strict 5-color system, wireframes, and 35 Hi-Fi screens.',
     },
     {
       title: 'ISSUE #02: INSTAGRAM REELS PLAYLISTS',
