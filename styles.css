@@ -99,13 +99,13 @@ body {
   .comic-p8 { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
   .comic-p9 { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 82%); }
   .comic-p10 { clip-path: polygon(0 0, 100% 18%, 100% 100%, 0 100%); }
-  .comic-p15 { clip-path: polygon(3% 0%, 97% 0%, 100% 5%, 100% 95%, 97% 100%, 3% 100%, 0% 95%, 0% 5%); }
+  .comic-p15 { clip-path: polygon(0 4%, 100% 0%, 100% 100%, 0 100%); }
 }
 
-/* Mobile-friendly chamfered comic spread cut for Panel 15 */
+/* Mobile-friendly slanted comic cut for Panel 15 */
 @media (max-width: 767px) {
   .comic-p15 {
-    clip-path: polygon(5% 0%, 95% 0%, 100% 3%, 100% 97%, 95% 100%, 5% 100%, 0% 97%, 0% 3%);
+    clip-path: polygon(0 2%, 100% 0%, 100% 100%, 0 100%);
   }
 }
 
@@ -296,6 +296,41 @@ body {
 
 .case-panel-interactive:hover img {
   transform: scale(1.04);
+}
+
+/* Interactive About Me Comic Photo Cards (Hover or Click Reveal) */
+.about-photo-card {
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.about-photo-card:hover,
+.about-photo-card.is-pinned,
+.js-animations [data-comic-panel].is-revealed [data-stagger].about-photo-card:hover,
+.js-animations [data-comic-panel].is-revealed [data-stagger].about-photo-card.is-pinned {
+  transform: translate3d(-3px, -3px, 0);
+}
+
+.about-photo-img {
+  transition: transform 340ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-photo-card:hover .about-photo-img,
+.about-photo-card.is-pinned .about-photo-img {
+  transform: scale(1.06);
+}
+
+.about-photo-overlay {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  pointer-events: none;
+  transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1), transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-photo-card:hover .about-photo-overlay,
+.about-photo-card:focus-visible .about-photo-overlay,
+.about-photo-card.is-pinned .about-photo-overlay {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 /* Modal dialog backdrop & open animation */

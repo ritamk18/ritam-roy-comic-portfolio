@@ -423,4 +423,22 @@
     }
     signalForm.reset();
   });
+
+  // -------------------------------------------------------------------------
+  // 5. About Me Interactive Comic Photo Cards (Click / Tap Pin Toggle)
+  // -------------------------------------------------------------------------
+  const aboutCards = Array.from(document.querySelectorAll('[data-about-card]'));
+  aboutCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const willPin = !card.classList.contains('is-pinned');
+      aboutCards.forEach((other) => {
+        other.classList.remove('is-pinned');
+        other.setAttribute('aria-pressed', 'false');
+      });
+      if (willPin) {
+        card.classList.add('is-pinned');
+        card.setAttribute('aria-pressed', 'true');
+      }
+    });
+  });
 })();

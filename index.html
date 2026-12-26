@@ -685,109 +685,139 @@
     </main>
 
     <!-- =================================================================== -->
-    <!-- CHAPTER 05 (PANEL 15): PERSONAL INFO, GALLERY & ABOUT ME SPREAD     -->
+    <!-- CHAPTER 05 (PANEL 15): COMIC ORIGIN STORY & INTERACTIVE GALLERY     -->
     <!-- =================================================================== -->
     <section id="about-me" aria-label="About Ritam Roy and Contact" class="scroll-mt-20 w-full max-w-7xl mx-auto px-gutter-md md:px-gutter-lg pb-gutter-xl relative z-50">
       <div data-comic-panel="15" data-reveal="left" class="bg-paper p-gutter-xs comic-p15">
         <div class="w-full bg-pitch-black comic-p15 relative overflow-hidden">
-          <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_full_portrait.jpg" alt="Full portrait illustration of Ritam Roy holding a glowing stylus surrounded by holographic UI panels" class="absolute inset-0 w-full h-full object-cover object-top opacity-20">
-          <div class="absolute inset-0 bg-gradient-to-b from-pitch-black/80 via-pitch-black/85 to-pitch-black/95 pointer-events-none"></div>
-          <div class="absolute inset-0 halftone-dark halftone-pulse pointer-events-none opacity-25"></div>
+          <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_full_portrait.jpg" alt="Full portrait illustration of Ritam Roy holding a glowing stylus surrounded by holographic UI panels" class="absolute inset-0 w-full h-full object-cover object-top opacity-25">
+          <div class="absolute inset-0 bg-gradient-to-r from-pitch-black/95 via-pitch-black/85 to-pitch-black/70 pointer-events-none"></div>
+          <div class="absolute inset-0 halftone-dark halftone-pulse pointer-events-none opacity-30"></div>
 
-          <div class="relative z-10 w-full px-gutter-lg py-gutter-xl md:px-14 md:py-12 flex flex-col gap-gutter-xl">
+          <div class="relative z-10 w-full px-gutter-md py-gutter-xl md:px-10 md:py-12 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
 
-            <!-- TOP ROW: PERSONAL BRIEF + PASSION & CRAFT HIGHLIGHTS -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
-              <div class="lg:col-span-7 flex flex-col items-start gap-gutter-md">
-                <span data-stagger="sfx" style="--stagger-index: 1;" class="sfx-kinetic inline-block px-gutter-md py-gutter-xs bg-caption-yellow text-on-caption-yellow border-2 border-ink rounded-sm comic-shadow-cyan font-label text-label-sm uppercase">
-                  ISSUE CREDITS • ABOUT RITAM ROY
+            <!-- LEFT COMIC STORY COLUMN: SPEECH BUBBLES, EXTENDED ORIGIN BIO & BIGGER CTAS -->
+            <div class="lg:col-span-7 flex flex-col items-start gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span data-stagger="sfx" style="--stagger-index: 1; --sfx-rot: -2deg;" class="sfx-kinetic inline-block px-gutter-md py-gutter-xs bg-caption-yellow text-on-caption-yellow border-4 border-ink rounded-sm comic-shadow-cyan font-label text-label-sm uppercase -rotate-2">
+                  ISSUE CREDITS • CHAPTER 05
                 </span>
-
-                <h2 data-stagger="bubble" style="--stagger-index: 2;" data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-paper spiderverse-title uppercase">
-                  DESIGNER. BUILDER. STORYTELLER.
-                </h2>
-
-                <p data-stagger="bubble" style="--stagger-index: 3;" data-design-text-token="body-lg" class="font-body text-body-md md:text-body-lg text-paper/95">
-                  I'm Ritam Roy—a UI/UX designer who pairs sharp product intuition with AI prototyping and clean frontend engineering to ship experiences that feel alive.
-                </p>
-
-                <p data-stagger="bubble" style="--stagger-index: 3;" data-design-text-token="body-md" class="font-body text-body-md text-paper/90 bg-ink-surface/90 border-2 border-paper/30 p-gutter-md rounded-sm">
-                  Off the clock, I'm a proper football buff—I love playing football, watching every big match, and talking football for hours. I'm also huge on good music and love to sing (no instruments needed—vocals are my thing!), and I'm a massive Marvel Comics and MCU guy who loves reading Marvel issues and catching every MCU movie.
-                </p>
-
-                <div class="flex flex-wrap items-center gap-gutter-xs">
-                  <span data-stagger="detail" style="--stagger-index: 4;" class="px-gutter-sm py-gutter-xs bg-ink-surface border border-cyan-burst text-cyan-burst font-label text-label-sm uppercase rounded-sm">FIGMA</span>
-                  <span data-stagger="detail" style="--stagger-index: 4;" class="px-gutter-sm py-gutter-xs bg-ink-surface border border-magenta-burst text-paper font-label text-label-sm uppercase rounded-sm">DESIGN SYSTEMS</span>
-                  <span data-stagger="detail" style="--stagger-index: 5;" class="px-gutter-sm py-gutter-xs bg-ink-surface border border-caption-yellow text-caption-yellow font-label text-label-sm uppercase rounded-sm">AI PROTOTYPING</span>
-                  <span data-stagger="detail" style="--stagger-index: 5;" class="px-gutter-sm py-gutter-xs bg-ink-surface border border-paper/60 text-paper font-label text-label-sm uppercase rounded-sm">HTML / CSS / JS</span>
-                </div>
-
-                <div data-stagger="detail" style="--stagger-index: 6;" class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
-                  <button type="button" data-open-signal class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary border-2 border-paper rounded-sm comic-shadow-cyan hover:translate-x-[2px] hover:translate-y-[2px] transition-transform duration-state-change cursor-pointer uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-burst">
-                    <span class="font-label text-label-lg">Send a Signal</span>
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
-                  </button>
-                  <a href="https://github.com/ritamk18" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-paper text-ink border-2 border-ink rounded-sm comic-shadow-magenta hover:translate-x-[2px] hover:translate-y-[2px] transition-transform duration-state-change uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-magenta-burst">
-                    <span class="font-label text-label-lg">GitHub</span>
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
-                  </a>
-                </div>
+                <span data-stagger="sfx" style="--stagger-index: 1;" class="inline-block px-gutter-sm py-gutter-xs bg-magenta-burst text-on-magenta-burst border-2 border-paper font-headline text-title-lg tracking-wider uppercase comic-shadow-ink-sm">
+                  ORIGIN STORY!
+                </span>
               </div>
 
-              <!-- RIGHT: THREE PASSION PILLARS -->
-              <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
-                <div data-stagger="detail" style="--stagger-index: 4;" class="bg-ink-surface/95 border-2 border-paper p-gutter-md rounded-sm comic-shadow-yellow flex items-start gap-gutter-sm">
-                  <span class="material-symbols-outlined text-caption-yellow text-headline-md shrink-0" aria-hidden="true">sports_soccer</span>
-                  <div>
-                    <p class="font-label text-label-sm text-caption-yellow uppercase">FOOTBALL BUFF</p>
-                    <p class="font-body text-body-md text-paper/90">Love playing on the pitch, watching every match, and talking tactics and football endlessly.</p>
-                  </div>
-                </div>
-                <div data-stagger="detail" style="--stagger-index: 5;" class="bg-ink-surface/95 border-2 border-paper p-gutter-md rounded-sm comic-shadow-cyan flex items-start gap-gutter-sm">
-                  <span class="material-symbols-outlined text-cyan-burst text-headline-md shrink-0" aria-hidden="true">music_note</span>
-                  <div>
-                    <p class="font-label text-label-sm text-cyan-burst uppercase">MUSIC &amp; SINGING</p>
-                    <p class="font-body text-body-md text-paper/90">I don't play instruments, but I love good music and singing my heart out whenever a track hits.</p>
-                  </div>
-                </div>
-                <div data-stagger="detail" style="--stagger-index: 6;" class="bg-ink-surface/95 border-2 border-paper p-gutter-md rounded-sm comic-shadow-magenta flex items-start gap-gutter-sm">
-                  <span class="material-symbols-outlined text-magenta-burst text-headline-md shrink-0" aria-hidden="true">auto_stories</span>
-                  <div>
-                    <p class="font-label text-label-sm text-magenta-burst uppercase">MARVEL COMICS &amp; MCU</p>
-                    <p class="font-body text-body-md text-paper/90">Big Marvel comic-book reader and lifelong MCU movie fan—right down to this portfolio.</p>
-                  </div>
-                </div>
+              <h2 data-stagger="bubble" style="--stagger-index: 2;" data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-lg text-paper spiderverse-title uppercase">
+                WHO IS RITAM ROY?
+              </h2>
+
+              <!-- PRIMARY COMIC SPEECH BUBBLE -->
+              <div data-stagger="bubble" style="--stagger-index: 2;" class="relative w-full bg-paper text-ink border-4 border-ink rounded-lg px-gutter-lg py-gutter-md comic-shadow-cyan">
+                <svg aria-hidden="true" class="hidden sm:block absolute top-1/2 -right-5 -translate-y-1/2 w-6 h-7 text-paper" viewBox="0 0 20 24" fill="none">
+                  <path d="M0 2 L18 12 L0 22 Z" fill="#FFFDF7" stroke="#141010" stroke-width="3.5" stroke-linejoin="round"></path>
+                  <path d="M0 3 V21" stroke="#FFFDF7" stroke-width="5"></path>
+                </svg>
+                <p data-design-text-token="title-lg" class="font-title text-title-lg md:text-headline-md text-ink leading-snug">
+                  "I'm Ritam Roy—a UI/UX designer &amp; builder who turns bold comic-grade ideas into shipping digital products with sharp craft and AI speed."
+                </p>
+              </div>
+
+              <!-- EMPHASIZED NARRATIVE CAPTION BLOCK -->
+              <div data-stagger="bubble" style="--stagger-index: 3;" class="relative w-full bg-caption-yellow text-on-caption-yellow border-4 border-ink rounded-sm p-gutter-md md:p-gutter-lg comic-shadow-magenta">
+                <span class="inline-block px-gutter-sm py-[2px] bg-ink text-caption-yellow font-label text-label-sm uppercase mb-gutter-sm">
+                  BEHIND THE MASK • OFF THE CLOCK
+                </span>
+                <p data-design-text-token="body-lg" class="font-body text-body-md md:text-body-lg text-ink font-medium leading-relaxed">
+                  Away from my desk, I'm an all-out <strong class="font-extrabold underline decoration-2">football buff</strong>—I love playing on the pitch, watching every thrilling match, and talking football tactics for hours. I also live for <strong class="font-extrabold underline decoration-2">good music and singing</strong>; I don't play instruments, but singing along when a great song hits is my favorite reset. And above all, I'm a massive <strong class="font-extrabold underline decoration-2">Marvel Comics &amp; MCU nerd</strong> who grew up flipping comic pages and catching every MCU movie—which is why my portfolio reads like an issue!
+                </p>
+              </div>
+
+              <!-- LARGER HIGH-IMPACT COMIC CTA BUTTONS -->
+              <div data-stagger="detail" style="--stagger-index: 4;" class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs w-full sm:w-auto">
+                <button type="button" data-open-signal class="inline-flex items-center justify-center gap-gutter-sm px-7 py-4 bg-light-primary text-light-on-primary border-4 border-paper rounded-sm comic-shadow-cyan hover:-translate-x-[3px] hover:-translate-y-[3px] active:translate-x-[1px] active:translate-y-[1px] transition-transform duration-state-change cursor-pointer uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-burst">
+                  <span class="font-headline text-headline-md md:text-[28px] tracking-wider leading-none">Send a Signal</span>
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">bolt</span>
+                </button>
+                <a href="https://github.com/ritamk18" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm px-7 py-4 bg-paper text-ink border-4 border-ink rounded-sm comic-shadow-yellow hover:-translate-x-[3px] hover:-translate-y-[3px] active:translate-x-[1px] active:translate-y-[1px] transition-transform duration-state-change uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-caption-yellow">
+                  <span class="font-headline text-headline-md md:text-[28px] tracking-wider leading-none">GitHub</span>
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">open_in_new</span>
+                </a>
               </div>
             </div>
 
-            <!-- BOTTOM ROW: PERSONAL PHOTO STRIP (3 REAL PHOTOS) -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
-              <figure data-stagger="detail" style="--stagger-index: 5;" class="bg-ink-surface border-4 border-paper comic-shadow-cyan overflow-hidden flex flex-col">
-                <div class="aspect-square overflow-hidden bg-pitch-black">
-                  <img src="assets/images/user_about_portrait.jpg" alt="Portrait of Ritam Roy outdoors in a beige sweatshirt against a blue sky" class="w-full h-full object-cover object-top">
-                </div>
-                <figcaption class="px-gutter-md py-gutter-sm bg-paper text-ink border-t-4 border-ink font-label text-label-sm uppercase">
-                  01 • RITAM IRL
-                </figcaption>
-              </figure>
+            <!-- RIGHT COMIC SNAPSHOT PANELS: 3 COMPACT INTERACTIVE PHOTO PANELS (HOVER OR CLICK TO REVEAL) -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+              <div data-stagger="sfx" style="--stagger-index: 3;" class="flex items-center justify-between gap-gutter-xs bg-ink-surface border-2 border-paper px-gutter-md py-gutter-xs comic-shadow-cyan">
+                <span class="font-label text-label-sm text-cyan-burst uppercase">MY OTHER SIDE • 3 PANELS</span>
+                <span class="font-label text-label-sm text-paper/80 uppercase">HOVER OR CLICK PHOTO</span>
+              </div>
 
-              <figure data-stagger="detail" style="--stagger-index: 6;" class="bg-ink-surface border-4 border-paper comic-shadow-yellow overflow-hidden flex flex-col">
-                <div class="aspect-square overflow-hidden bg-pitch-black">
-                  <img src="assets/images/user_about_football_messi.jpg" alt="Ritam Roy smiling alongside Lionel Messi in FC Barcelona jerseys" class="w-full h-full object-cover object-top">
-                </div>
-                <figcaption class="px-gutter-md py-gutter-sm bg-caption-yellow text-on-caption-yellow border-t-4 border-ink font-label text-label-sm uppercase">
-                  02 • FOOTBALL FOR LIFE
-                </figcaption>
-              </figure>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <!-- COMPACT PHOTO PANEL 1: FOOTBALL BUFF -->
+                <button type="button" data-about-card data-stagger="detail" style="--stagger-index: 4;" aria-pressed="false" class="about-photo-card group relative text-left bg-paper p-[3px] comic-shadow-yellow focus:outline-none focus-visible:ring-2 focus-visible:ring-caption-yellow cursor-pointer">
+                  <div class="relative h-44 sm:h-48 w-full bg-pitch-black overflow-hidden">
+                    <img src="assets/images/user_about_football_messi.jpg" alt="Ritam Roy smiling alongside Lionel Messi in FC Barcelona jerseys" class="about-photo-img w-full h-full object-cover object-[50%_18%]">
+                    <span class="absolute top-2 left-2 z-10 px-2 py-[2px] bg-caption-yellow text-on-caption-yellow border-2 border-ink font-label text-[11px] font-bold uppercase">
+                      01 • FOOTBALL
+                    </span>
+                    <div class="about-photo-overlay absolute inset-0 z-20 bg-pitch-black/95 border-2 border-caption-yellow p-3 flex flex-col justify-between">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="inline-flex items-center gap-1 font-label text-label-sm text-caption-yellow uppercase">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">sports_soccer</span>
+                          <span>FOOTBALL BUFF</span>
+                        </span>
+                      </div>
+                      <p class="font-body text-body-md text-paper leading-snug">
+                        I love playing football, watching every match, and talking football endlessly.
+                      </p>
+                    </div>
+                  </div>
+                </button>
 
-              <figure data-stagger="detail" style="--stagger-index: 7;" class="bg-ink-surface border-4 border-paper comic-shadow-magenta overflow-hidden flex flex-col">
-                <div class="aspect-square overflow-hidden bg-pitch-black">
-                  <img src="assets/images/user_about_campfire.jpg" alt="Ritam Roy smiling beside a warm campfire at night in a burgundy hoodie" class="w-full h-full object-cover object-top">
+                <!-- COMPACT PHOTO PANEL 2: MUSIC & SINGING -->
+                <button type="button" data-about-card data-stagger="detail" style="--stagger-index: 5;" aria-pressed="false" class="about-photo-card group relative text-left bg-paper p-[3px] comic-shadow-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-burst cursor-pointer">
+                  <div class="relative h-44 sm:h-48 w-full bg-pitch-black overflow-hidden">
+                    <img src="assets/images/user_about_campfire.jpg" alt="Ritam Roy smiling beside a warm campfire at night in a burgundy hoodie" class="about-photo-img w-full h-full object-cover object-[50%_20%]">
+                    <span class="absolute top-2 left-2 z-10 px-2 py-[2px] bg-cyan-burst text-on-cyan-burst border-2 border-ink font-label text-[11px] font-bold uppercase">
+                      02 • MUSIC
+                    </span>
+                    <div class="about-photo-overlay absolute inset-0 z-20 bg-pitch-black/95 border-2 border-cyan-burst p-3 flex flex-col justify-between">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="inline-flex items-center gap-1 font-label text-label-sm text-cyan-burst uppercase">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">music_note</span>
+                          <span>MUSIC &amp; SINGING</span>
+                        </span>
+                      </div>
+                      <p class="font-body text-body-md text-paper leading-snug">
+                        No instruments needed—just pure vocals, good music, and campfire sing-alongs.
+                      </p>
+                    </div>
+                  </div>
+                </button>
+
+                <!-- COMPACT PHOTO PANEL 3: MARVEL COMICS & MCU NERD -->
+                <div class="sm:col-span-2 flex justify-center">
+                  <button type="button" data-about-card data-stagger="detail" style="--stagger-index: 6;" aria-pressed="false" class="about-photo-card group relative text-left w-full sm:w-4/5 bg-paper p-[3px] comic-shadow-magenta focus:outline-none focus-visible:ring-2 focus-visible:ring-magenta-burst cursor-pointer">
+                    <div class="relative h-44 sm:h-48 w-full bg-pitch-black overflow-hidden">
+                      <img src="assets/images/user_about_portrait.jpg" alt="Portrait of Ritam Roy outdoors in a beige sweatshirt against a cyan sky" class="about-photo-img w-full h-full object-cover object-[50%_15%]">
+                      <span class="absolute top-2 left-2 z-10 px-2 py-[2px] bg-magenta-burst text-on-magenta-burst border-2 border-ink font-label text-[11px] font-bold uppercase">
+                        03 • MARVEL &amp; MCU
+                      </span>
+                      <div class="about-photo-overlay absolute inset-0 z-20 bg-pitch-black/95 border-2 border-magenta-burst p-3 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="inline-flex items-center gap-1 font-label text-label-sm text-magenta-burst uppercase">
+                            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_stories</span>
+                            <span>MARVEL &amp; MCU NERD</span>
+                          </span>
+                        </div>
+                        <p class="font-body text-body-md text-paper leading-snug">
+                          Lifelong Marvel Comics reader &amp; MCU movie guy—inspired every panel of this portfolio.
+                        </p>
+                      </div>
+                    </div>
+                  </button>
                 </div>
-                <figcaption class="px-gutter-md py-gutter-sm bg-magenta-burst text-on-magenta-burst border-t-4 border-ink font-label text-label-sm uppercase">
-                  03 • MUSIC &amp; CAMPFIRE VIBES
-                </figcaption>
-              </figure>
+              </div>
             </div>
 
           </div>
