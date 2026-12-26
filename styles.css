@@ -99,13 +99,13 @@ body {
   .comic-p8 { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
   .comic-p9 { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 82%); }
   .comic-p10 { clip-path: polygon(0 0, 100% 18%, 100% 100%, 0 100%); }
-  .comic-p15 { clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); }
+  .comic-p15 { clip-path: polygon(3% 0%, 97% 0%, 100% 5%, 100% 95%, 97% 100%, 3% 100%, 0% 95%, 0% 5%); }
 }
 
-/* Mobile-friendly chamfered diamond cut for Panel 15 */
+/* Mobile-friendly chamfered comic spread cut for Panel 15 */
 @media (max-width: 767px) {
   .comic-p15 {
-    clip-path: polygon(8% 0%, 92% 0%, 100% 8%, 100% 92%, 92% 100%, 8% 100%, 0% 92%, 0% 8%);
+    clip-path: polygon(5% 0%, 95% 0%, 100% 3%, 100% 97%, 95% 100%, 5% 100%, 0% 97%, 0% 3%);
   }
 }
 
