@@ -299,7 +299,7 @@
     {
       title: 'ISSUE #01: MEJORA — HABIT TRACKER',
       meta: 'ROLE: PRODUCT & UX/UI • 15-PAGE PDF CASE STUDY • 35 SCREENS',
-      img: 'assets/images/mission_01_mejora_thumb.jpg',
+      img: 'assets/images/mission_01_mejora_hero_thumb.jpg',
       alt: 'Mejora Habit Tracker Hi-Fi mobile screens showing onboarding, 12-day streak home, and weekly statistics',
       metric: '35 SCREENS • 15 PAGES',
       outcome:
@@ -312,7 +312,7 @@
     {
       title: 'ISSUE #02: INSTAGRAM REELS PLAYLISTS',
       meta: 'ROLE: UX/UI DESIGNER • 13-PAGE PDF CASE STUDY • 35 SCREENS',
-      img: 'assets/images/mission_02_ig_playlists_thumb.jpg',
+      img: 'assets/images/mission_02_ig_playlists_hero_thumb.jpg',
       alt: 'Instagram Reels Playlists Hi-Fi screens thumbnail showing Playlist Player, Episodes Drawer, and Creator Organizer',
       metric: '35 SCREENS • 13 PAGES',
       outcome:
