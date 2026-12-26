@@ -732,15 +732,15 @@
                 </p>
               </div>
 
-              <!-- LARGER HIGH-IMPACT COMIC CTA BUTTONS -->
+              <!-- LARGER HIGH-IMPACT COMIC CTA & CONTACT BUTTONS -->
               <div data-stagger="detail" style="--stagger-index: 4;" class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs w-full sm:w-auto">
-                <button type="button" data-open-signal class="inline-flex items-center justify-center gap-gutter-sm px-7 py-4 bg-light-primary text-light-on-primary border-4 border-paper rounded-sm comic-shadow-cyan hover:-translate-x-[3px] hover:-translate-y-[3px] active:translate-x-[1px] active:translate-y-[1px] transition-transform duration-state-change cursor-pointer uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-burst">
-                  <span class="font-headline text-headline-md md:text-[28px] tracking-wider leading-none">Send a Signal</span>
-                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">bolt</span>
-                </button>
                 <a href="https://github.com/ritamk18" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm px-7 py-4 bg-paper text-ink border-4 border-ink rounded-sm comic-shadow-yellow hover:-translate-x-[3px] hover:-translate-y-[3px] active:translate-x-[1px] active:translate-y-[1px] transition-transform duration-state-change uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-caption-yellow">
                   <span class="font-headline text-headline-md md:text-[28px] tracking-wider leading-none">GitHub</span>
                   <span class="material-symbols-outlined text-[24px]" aria-hidden="true">open_in_new</span>
+                </a>
+                <a href="mailto:ritamk18@gmail.com" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-4 bg-light-primary text-light-on-primary border-4 border-paper rounded-sm comic-shadow-cyan hover:-translate-x-[3px] hover:-translate-y-[3px] active:translate-x-[1px] active:translate-y-[1px] transition-transform duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-burst">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">mail</span>
+                  <span class="font-title font-extrabold text-title-md md:text-title-lg tracking-wide leading-none">ritamk18@gmail.com</span>
                 </a>
               </div>
             </div>
@@ -886,35 +886,6 @@
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
       </button>
     </footer>
-  </dialog>
-
-  <!-- CONTACT SIGNAL MODAL -->
-  <dialog id="signal-modal" aria-labelledby="signal-modal-title" class="w-[95vw] max-w-lg bg-paper text-ink border-4 border-ink rounded-none comic-shadow-cyan p-0 overflow-hidden">
-    <header class="flex items-center justify-between gap-gutter-md p-gutter-md bg-caption-yellow text-on-caption-yellow border-b-4 border-ink">
-      <h2 id="signal-modal-title" class="font-title text-headline-md uppercase">SEND A HERO SIGNAL</h2>
-      <button id="close-signal-modal" type="button" aria-label="Close contact dialog" class="inline-flex items-center justify-center w-9 h-9 bg-paper text-ink border-2 border-ink rounded-sm hover:bg-cyan-burst cursor-pointer">
-        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
-      </button>
-    </header>
-    <form id="signal-form" class="p-gutter-lg flex flex-col gap-gutter-md bg-paper">
-      <div>
-        <label for="signal-name" class="block font-label text-label-sm uppercase mb-gutter-xs">YOUR NAME</label>
-        <input id="signal-name" type="text" required placeholder="Peter B. Parker" class="w-full px-gutter-md py-gutter-sm bg-paper text-ink border-2 border-ink rounded-sm font-body text-body-md focus:outline-none focus:border-light-primary">
-      </div>
-      <div>
-        <label for="signal-email" class="block font-label text-label-sm uppercase mb-gutter-xs">EMAIL</label>
-        <input id="signal-email" type="email" required placeholder="you@studio.com" class="w-full px-gutter-md py-gutter-sm bg-paper text-ink border-2 border-ink rounded-sm font-body text-body-md focus:outline-none focus:border-light-primary">
-      </div>
-      <div>
-        <label for="signal-brief" class="block font-label text-label-sm uppercase mb-gutter-xs">MISSION BRIEF</label>
-        <textarea id="signal-brief" rows="3" required placeholder="Tell me about your product, design challenge, or role..." class="w-full px-gutter-md py-gutter-sm bg-paper text-ink border-2 border-ink rounded-sm font-body text-body-md focus:outline-none focus:border-light-primary"></textarea>
-      </div>
-      <p id="signal-feedback" hidden class="p-gutter-sm bg-cyan-burst text-on-cyan-burst border-2 border-ink font-label text-label-sm uppercase"></p>
-      <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary border-2 border-ink rounded-sm comic-shadow-ink-sm hover:translate-x-[2px] hover:translate-y-[2px] transition-transform duration-state-change cursor-pointer uppercase">
-        <span class="font-label text-label-lg">Transmit Signal</span>
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
-      </button>
-    </form>
   </dialog>
 </body>
 </html>
