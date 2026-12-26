@@ -53,29 +53,9 @@ body {
   box-shadow: 3px 3px 0px #141010;
 }
 
-/* Spider-Verse CMYK Misregistration + Chromatic Shimmer */
+/* Clean Comic Heading Contrast (glitch & CMYK jitter removed) */
 .spiderverse-title {
-  text-shadow: -3px 2px 0px #00E3FD, 3px -2px 0px #E70072;
-  animation: cmykPulse 5.5s ease-in-out infinite;
-}
-
-@keyframes cmykPulse {
-  0%, 84%, 100% {
-    text-shadow: -3px 2px 0px #00E3FD, 3px -2px 0px #E70072;
-    transform: translate3d(0, 0, 0);
-  }
-  87% {
-    text-shadow: -5px 3px 0px #00E3FD, 5px -3px 0px #E70072;
-    transform: translate3d(-1px, 0, 0);
-  }
-  90% {
-    text-shadow: -2px 1px 0px #00E3FD, 4px -2px 0px #E70072;
-    transform: translate3d(1px, 0, 0);
-  }
-  93% {
-    text-shadow: -4px 2px 0px #00E3FD, 3px -3px 0px #E70072;
-    transform: translate3d(0, 0, 0);
-  }
+  text-shadow: 3px 3px 0px #141010;
 }
 
 .comic-sfx {
@@ -358,7 +338,6 @@ dialog[open] {
   html:not(.force-motion).js-animations [data-comic-panel] [data-stagger="sfx"],
   html:not(.force-motion).js-animations [data-comic-panel] [data-stagger="bubble"],
   html:not(.force-motion).js-animations [data-comic-panel] [data-stagger="detail"],
-  html:not(.force-motion) .spiderverse-title,
   html:not(.force-motion) .is-revealed .sfx-kinetic,
   html:not(.force-motion) .halftone-pulse,
   html:not(.force-motion) .holo-orbit,
