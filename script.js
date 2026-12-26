@@ -310,17 +310,17 @@
         'Ran 14 moderated usability sessions, mapped friction points, and prototyped a single-sheet biometric confirmation flow in Figma.',
     },
     {
-      title: 'ISSUE #02: PATIENT PULSE DASHBOARD',
-      meta: 'ROLE: SENIOR UX DESIGNER • TIMELINE: 10 WEEKS • PLATFORM: WEB & MOBILE',
-      img: 'assets/images/mission_02_health.jpg',
-      alt: 'Healthcare patient pulse dashboard comic UI mockup',
-      metric: '-38% DROP-OFF',
+      title: 'ISSUE #02: INSTAGRAM REELS PLAYLISTS',
+      meta: 'ROLE: UX/UI DESIGNER • 13-PAGE PDF CASE STUDY • 35 SCREENS',
+      img: 'assets/images/mission_02_ig_playlists_thumb.jpg',
+      alt: 'Instagram Reels Playlists Hi-Fi screens thumbnail showing Playlist Player, Episodes Drawer, and Creator Organizer',
+      metric: '35 SCREENS • 13 PAGES',
       outcome:
-        'Daily check-in adherence jumped 38% within 60 days, earning a 4.8/5 patient clarity score across pilot clinics.',
+        'Replaces the ~150-Reels profile scroll hunt with an in-player Watch full series pill, slide-up Episodes Drawer, Auto-Next playback, and a dedicated Profile Playlists tab.',
       problem:
-        'Patients felt overwhelmed by clinical terminology and dense charts, leading them to abandon their daily recovery log after week one.',
+        'Viewers abandon multi-part Reels when searching buried Part 1 and Part 2 posts, while creators have no native way to group series without migrating audiences to YouTube.',
       process:
-        'Shadowed 8 nurses and 12 patients, simplified medical jargon into plain-language cards, and tested visual streak rings.',
+        'Synthesized 3 user interviews into empathy maps, 6 FigJam affinity themes, dual personas (Rohan & Dev), and a 3-platform SWOT benchmark before delivering 12 wireframes, 23 Hi-Fi screens, and an 18-token Light/Dark UI kit.',
     },
     {
       title: 'ISSUE #03: LIVE CANVAS DESIGN SYSTEM',
