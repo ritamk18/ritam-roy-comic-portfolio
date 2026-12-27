@@ -312,7 +312,7 @@
     {
       title: 'ISSUE #02: INSTAGRAM REELS PLAYLISTS',
       meta: 'ROLE: UX/UI DESIGNER • 13-PAGE PDF CASE STUDY • 35 SCREENS',
-      img: 'assets/images/mission_02_ig_playlists_hero_v2.jpg',
+      img: 'assets/images/mission_02_ig_playlists_hero_v3.jpg',
       alt: 'Instagram Reels Playlists Hi-Fi screens thumbnail showing Playlist Player, Episodes Drawer, and Creator Organizer',
       metric: '35 SCREENS • 13 PAGES',
       outcome:
