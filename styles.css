@@ -89,11 +89,11 @@ body {
 
 /* Exact Comic Panel Clip-Path Geometry (Desktop) */
 @media (min-width: 768px) {
-  .comic-p1 { clip-path: polygon(0 0, 100% 0, 100% 82%, 0 100%); }
-  .comic-p2 { clip-path: polygon(0 0, 100% 0, 100% 58%, 0 82%); }
-  .comic-p3 { clip-path: polygon(0 16%, 100% 0%, 100% 84%, 0 100%); }
-  .comic-p4 { clip-path: polygon(0 14%, 100% 5%, 100% 100%, 0 100%); }
-  .comic-p5 { clip-path: polygon(0 12%, 100% 0%, 100% 100%, 0 100%); }
+  .comic-p1 { clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%); }
+  .comic-p2 { clip-path: polygon(0 0, 100% 0, 100% 66%, 0 85%); }
+  .comic-p3 { clip-path: polygon(0 11%, 100% 0%, 100% 89%, 0 100%); }
+  .comic-p4 { clip-path: polygon(0 11%, 100% 4%, 100% 100%, 0 100%); }
+  .comic-p5 { clip-path: polygon(0 10%, 100% 0%, 100% 100%, 0 100%); }
   .comic-p6 { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
   .comic-p7 { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
   .comic-p8 { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
