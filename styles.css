@@ -34,15 +34,15 @@ body {
 
 /* Comic Offset Shadows on Dark Canvas */
 .comic-shadow-cyan {
-  box-shadow: 6px 6px 0px #00E3FD;
+  box-shadow: 5px 5px 0px #00E3FD;
 }
 
 .comic-shadow-magenta {
-  box-shadow: 6px 6px 0px #E70072;
+  box-shadow: 5px 5px 0px #E70072;
 }
 
 .comic-shadow-yellow {
-  box-shadow: 6px 6px 0px #FFE600;
+  box-shadow: 5px 5px 0px #FFE600;
 }
 
 .comic-shadow-paper-sm {
@@ -190,28 +190,28 @@ body {
 }
 
 .js-animations [data-comic-panel][data-reveal="left"] {
-  transform: translate3d(-130px, 20px, 0) scale(0.94) rotate(-2deg);
+  transform: translate3d(-96px, 14px, 0) scale(0.94) rotate(-1.5deg);
 }
 
 .js-animations [data-comic-panel][data-reveal="right"] {
-  transform: translate3d(130px, 20px, 0) scale(0.94) rotate(2deg);
+  transform: translate3d(96px, 14px, 0) scale(0.94) rotate(1.5deg);
 }
 
 /* Stronger entrance sweep for the top 3 assembling hero panels */
 .js-animations [data-comic-panel="1"][data-reveal="right"] {
-  transform: translate3d(130px, -20px, 0) scale(0.94) rotate(2deg);
+  transform: translate3d(96px, -16px, 0) scale(0.94) rotate(1.5deg);
 }
 
 .js-animations [data-comic-panel="2"][data-reveal="left"] {
-  transform: translate3d(-130px, -20px, 0) scale(0.94) rotate(-2deg);
+  transform: translate3d(-96px, -16px, 0) scale(0.94) rotate(-1.5deg);
 }
 
 .js-animations [data-comic-panel="3"][data-reveal="right"] {
-  transform: translate3d(150px, 28px, 0) scale(0.95) rotate(1.5deg);
+  transform: translate3d(112px, 20px, 0) scale(0.95) rotate(1.2deg);
 }
 
 .js-animations [data-comic-panel="15"][data-reveal="left"] {
-  transform: translate3d(-140px, 28px, 0) scale(0.92) rotate(-2.5deg);
+  transform: translate3d(-104px, 20px, 0) scale(0.93) rotate(-2deg);
 }
 
 .js-animations [data-comic-panel].is-revealed {

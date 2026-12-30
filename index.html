@@ -52,19 +52,19 @@
             label: ["Spline Sans Mono", "monospace"]
           },
           fontSize: {
-            "display-lg": ["64px", { lineHeight: "70px", letterSpacing: "2px", fontWeight: "400" }],
-            "display-lg-mobile": ["34px", { lineHeight: "38px", letterSpacing: "1.2px", fontWeight: "400" }],
-            "display-md": ["48px", { lineHeight: "54px", letterSpacing: "1.5px", fontWeight: "400" }],
-            "display-md-mobile": ["30px", { lineHeight: "34px", letterSpacing: "1px", fontWeight: "400" }],
-            "headline-lg": ["36px", { lineHeight: "42px", letterSpacing: "1.2px", fontWeight: "400" }],
-            "headline-lg-mobile": ["26px", { lineHeight: "32px", letterSpacing: "0.8px", fontWeight: "400" }],
-            "headline-md": ["24px", { lineHeight: "30px", letterSpacing: "0px", fontWeight: "800" }],
-            "title-lg": ["20px", { lineHeight: "26px", letterSpacing: "0px", fontWeight: "700" }],
-            "title-md": ["17px", { lineHeight: "22px", letterSpacing: "0.1px", fontWeight: "700" }],
-            "body-lg": ["18px", { lineHeight: "27px", letterSpacing: "0px", fontWeight: "500" }],
-            "body-md": ["16px", { lineHeight: "24px", letterSpacing: "0px", fontWeight: "400" }],
-            "label-lg": ["13px", { lineHeight: "18px", letterSpacing: "0.8px", fontWeight: "700" }],
-            "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.6px", fontWeight: "700" }]
+            "display-lg": ["50px", { lineHeight: "54px", letterSpacing: "1.6px", fontWeight: "400" }],
+            "display-lg-mobile": ["30px", { lineHeight: "34px", letterSpacing: "1px", fontWeight: "400" }],
+            "display-md": ["40px", { lineHeight: "44px", letterSpacing: "1.2px", fontWeight: "400" }],
+            "display-md-mobile": ["26px", { lineHeight: "30px", letterSpacing: "0.9px", fontWeight: "400" }],
+            "headline-lg": ["30px", { lineHeight: "34px", letterSpacing: "1px", fontWeight: "400" }],
+            "headline-lg-mobile": ["23px", { lineHeight: "28px", letterSpacing: "0.7px", fontWeight: "400" }],
+            "headline-md": ["20px", { lineHeight: "26px", letterSpacing: "0px", fontWeight: "800" }],
+            "title-lg": ["18px", { lineHeight: "23px", letterSpacing: "0px", fontWeight: "700" }],
+            "title-md": ["15px", { lineHeight: "20px", letterSpacing: "0.1px", fontWeight: "700" }],
+            "body-lg": ["16px", { lineHeight: "24px", letterSpacing: "0px", fontWeight: "500" }],
+            "body-md": ["15px", { lineHeight: "22px", letterSpacing: "0px", fontWeight: "400" }],
+            "label-lg": ["12px", { lineHeight: "16px", letterSpacing: "0.7px", fontWeight: "700" }],
+            "label-sm": ["11px", { lineHeight: "15px", letterSpacing: "0.5px", fontWeight: "700" }]
           },
           spacing: {
             "gutter-xs": "4px",
@@ -103,9 +103,9 @@
 
     <!-- STICKY MINIMALIST COMIC SCROLL BAR -->
     <header class="sticky top-0 z-[100] bg-pitch-black/95 border-b-2 border-paper/30 backdrop-blur-sm">
-      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="max-w-5xl mx-auto px-gutter-md md:px-gutter-lg py-1.5 flex flex-wrap items-center justify-between gap-gutter-sm">
         <a href="#hero-sequence" class="flex items-center gap-gutter-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-burst">
-          <span class="px-gutter-sm py-gutter-xs bg-light-primary text-light-on-primary border-2 border-paper rounded-sm font-label text-label-sm uppercase">
+          <span class="px-gutter-sm py-0.5 bg-light-primary text-light-on-primary border-2 border-paper rounded-sm font-label text-label-sm uppercase">
             UI/UX DESIGNER
           </span>
           <span data-design-text-token="title-lg" class="font-title text-title-lg text-paper uppercase">
@@ -113,20 +113,20 @@
           </span>
         </a>
 
-        <nav aria-label="Comic sections" class="flex flex-wrap items-center gap-gutter-sm">
-          <a href="#hero-sequence" data-nav-section="hero-sequence" class="nav-pill is-active px-gutter-md py-gutter-xs border-2 border-paper bg-ink-surface text-paper font-label text-label-sm uppercase rounded-sm hover:bg-caption-yellow hover:text-on-caption-yellow transition-colors duration-state-change">
+        <nav aria-label="Comic sections" class="flex flex-wrap items-center gap-1.5">
+          <a href="#hero-sequence" data-nav-section="hero-sequence" class="nav-pill is-active px-3 py-1 border-2 border-paper bg-ink-surface text-paper font-label text-label-sm uppercase rounded-sm hover:bg-caption-yellow hover:text-on-caption-yellow transition-colors duration-state-change">
             01. Hero
           </a>
-          <a href="#intro" data-nav-section="intro" class="nav-pill px-gutter-md py-gutter-xs border-2 border-paper bg-ink-surface text-paper font-label text-label-sm uppercase rounded-sm hover:bg-cyan-burst hover:text-on-cyan-burst transition-colors duration-state-change">
+          <a href="#intro" data-nav-section="intro" class="nav-pill px-3 py-1 border-2 border-paper bg-ink-surface text-paper font-label text-label-sm uppercase rounded-sm hover:bg-cyan-burst hover:text-on-cyan-burst transition-colors duration-state-change">
             02. Intro
           </a>
-          <a href="#action" data-nav-section="action" class="nav-pill px-gutter-md py-gutter-xs border-2 border-paper bg-ink-surface text-paper font-label text-label-sm uppercase rounded-sm hover:bg-magenta-burst hover:text-on-magenta-burst transition-colors duration-state-change">
+          <a href="#action" data-nav-section="action" class="nav-pill px-3 py-1 border-2 border-paper bg-ink-surface text-paper font-label text-label-sm uppercase rounded-sm hover:bg-magenta-burst hover:text-on-magenta-burst transition-colors duration-state-change">
             03. Action
           </a>
-          <a href="#case-studies" data-nav-section="case-studies" class="nav-pill px-gutter-md py-gutter-xs border-2 border-paper bg-ink-surface text-paper font-label text-label-sm uppercase rounded-sm hover:bg-caption-yellow hover:text-on-caption-yellow transition-colors duration-state-change">
+          <a href="#case-studies" data-nav-section="case-studies" class="nav-pill px-3 py-1 border-2 border-paper bg-ink-surface text-paper font-label text-label-sm uppercase rounded-sm hover:bg-caption-yellow hover:text-on-caption-yellow transition-colors duration-state-change">
             04. Case Studies
           </a>
-          <a href="#about-me" data-nav-section="about-me" class="nav-pill px-gutter-md py-gutter-xs border-2 border-paper bg-ink-surface text-paper font-label text-label-sm uppercase rounded-sm hover:bg-cyan-burst hover:text-on-cyan-burst transition-colors duration-state-change">
+          <a href="#about-me" data-nav-section="about-me" class="nav-pill px-3 py-1 border-2 border-paper bg-ink-surface text-paper font-label text-label-sm uppercase rounded-sm hover:bg-cyan-burst hover:text-on-cyan-burst transition-colors duration-state-change">
             05. About Me
           </a>
         </nav>
@@ -137,21 +137,21 @@
     </header>
 
     <!-- MAIN SINGLE-PAGE SCROLLING COMIC -->
-    <main class="flex-1 w-full max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg flex flex-col">
+    <main class="flex-1 w-full max-w-5xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-md flex flex-col">
 
       <!-- =================================================================== -->
       <!-- CHAPTER 01: SUPERHERO ARRIVAL & HERO SPLASH (PANELS 1, 2, 3)        -->
       <!-- =================================================================== -->
-      <div id="hero-sequence" class="scroll-mt-20">
+      <div id="hero-sequence" class="scroll-mt-16">
 
         <!-- ROW 1: TOP 2 SLANTED PANELS (PANELS 1 & 2) -->
         <section aria-label="Superhero Arrival Sequence" class="grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-stretch relative z-10">
 
           <!-- PANEL 1 (TOP-LEFT TRAPEZOID): LEAPING OFF SKYSCRAPER + WHOOSH! (ENTERS FROM RIGHT) -->
           <div data-comic-panel="1" data-reveal="right" data-assembly-order="1" class="md:col-span-5 bg-paper p-gutter-xs comic-p1">
-            <article class="h-full min-h-[290px] md:min-h-[340px] bg-pitch-black comic-p1 relative overflow-hidden">
+            <article class="h-full min-h-[200px] md:min-h-[245px] bg-pitch-black comic-p1 relative overflow-hidden">
               <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_arrive_leap_01.jpg" alt="Hero leaping off a city rooftop between skyscrapers" class="absolute inset-0 w-full h-full object-cover object-center">
-              <span data-stagger="sfx" style="--stagger-index: 1; --sfx-rot: -12deg;" aria-hidden="true" class="sfx-kinetic pointer-events-none select-none absolute top-4 left-4 md:top-6 md:left-5 font-headline text-[38px] md:text-[62px] leading-none text-cyan-burst comic-sfx -rotate-12 uppercase z-10">
+              <span data-stagger="sfx" style="--stagger-index: 1; --sfx-rot: -12deg;" aria-hidden="true" class="sfx-kinetic pointer-events-none select-none absolute top-3 left-3 md:top-4 md:left-4 font-headline text-[32px] md:text-[48px] leading-none text-cyan-burst comic-sfx -rotate-12 uppercase z-10">
                 WHOOSH!
               </span>
             </article>
@@ -159,9 +159,9 @@
 
           <!-- PANEL 2 (TOP-RIGHT TRAPEZOID): DIVING THROUGH CITY BUILDINGS + POW! (ENTERS FROM LEFT) -->
           <div data-comic-panel="2" data-reveal="left" data-assembly-order="2" class="md:col-span-7 bg-paper p-gutter-xs comic-p2">
-            <article class="h-full min-h-[290px] md:min-h-[340px] bg-pitch-black comic-p2 relative overflow-hidden">
+            <article class="h-full min-h-[200px] md:min-h-[245px] bg-pitch-black comic-p2 relative overflow-hidden">
               <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_arrive_dive_02.jpg" alt="Hero soaring and diving through city buildings toward the landing" class="absolute inset-0 w-full h-full object-cover object-center">
-              <span data-stagger="sfx" style="--stagger-index: 1; --sfx-rot: -6deg;" aria-hidden="true" class="sfx-kinetic sfx-delay-1 pointer-events-none select-none absolute top-4 left-4 md:top-6 md:left-8 font-headline text-[40px] md:text-[68px] leading-none text-caption-yellow comic-sfx -rotate-6 uppercase z-10">
+              <span data-stagger="sfx" style="--stagger-index: 1; --sfx-rot: -6deg;" aria-hidden="true" class="sfx-kinetic sfx-delay-1 pointer-events-none select-none absolute top-3 left-4 md:top-4 md:left-6 font-headline text-[34px] md:text-[52px] leading-none text-caption-yellow comic-sfx -rotate-6 uppercase z-10">
                 POW!
               </span>
             </article>
@@ -170,20 +170,20 @@
         </section>
 
         <!-- ROW 2 (PANEL 3): MASSIVE DIAGONAL CENTERPIECE HERO SPLASH (ENTERS FROM RIGHT) -->
-        <section id="hero" aria-labelledby="hero-heading" class="mt-gutter-sm md:-mt-20 relative z-20">
+        <section id="hero" aria-labelledby="hero-heading" class="mt-gutter-sm md:-mt-12 relative z-20">
           <div data-comic-panel="3" data-reveal="right" data-assembly-order="3" class="bg-paper p-gutter-xs comic-p3">
-            <div class="w-full relative bg-pitch-black comic-p3 overflow-hidden min-h-[460px] md:min-h-[580px]">
-              <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_superhero_landing.jpg" alt="Dynamic comic illustration of Ritam Roy performing a superhero landing" class="w-full h-[460px] md:h-[580px] object-cover object-center">
+            <div class="w-full relative bg-pitch-black comic-p3 overflow-hidden min-h-[300px] md:min-h-[385px]">
+              <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_superhero_landing.jpg" alt="Dynamic comic illustration of Ritam Roy performing a superhero landing" class="w-full h-[300px] md:h-[385px] object-cover object-center">
               <div class="absolute inset-0 bg-gradient-to-r from-pitch-black/15 via-pitch-black/35 to-pitch-black/90 pointer-events-none"></div>
               <div class="absolute inset-0 halftone-dark halftone-pulse pointer-events-none opacity-30"></div>
 
               <!-- IMPACT SFX INTEGRATED WITH FIST-SLAM SHOCKWAVE -->
-              <span data-stagger="sfx" style="--stagger-index: 1; --sfx-rot: -6deg;" aria-hidden="true" class="sfx-kinetic sfx-delay-2 pointer-events-none select-none absolute bottom-5 left-4 md:bottom-9 md:left-9 font-headline text-[42px] md:text-[86px] leading-none text-caption-yellow comic-sfx -rotate-6 uppercase z-10">
+              <span data-stagger="sfx" style="--stagger-index: 1; --sfx-rot: -6deg;" aria-hidden="true" class="sfx-kinetic sfx-delay-2 pointer-events-none select-none absolute bottom-4 left-4 md:bottom-7 md:left-7 font-headline text-[36px] md:text-[62px] leading-none text-caption-yellow comic-sfx -rotate-6 uppercase z-10">
                 BOOM!
               </span>
 
               <!-- ONLY ONE TEXT ELEMENT BESIDE THE CHARACTER -->
-              <div data-stagger="bubble" style="--stagger-index: 2;" class="absolute inset-y-0 right-0 w-full md:w-[44%] flex items-end md:items-center justify-end p-gutter-lg md:p-gutter-xl pb-gutter-xl md:pb-24">
+              <div data-stagger="bubble" style="--stagger-index: 2;" class="absolute inset-y-0 right-0 w-full md:w-[44%] flex items-end md:items-center justify-end p-gutter-md md:p-gutter-lg pb-gutter-lg md:pb-14">
                 <h1 id="hero-heading" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-paper spiderverse-title uppercase text-right text-balance">
                   A designer who can build
                 </h1>
@@ -197,17 +197,17 @@
       <!-- =================================================================== -->
       <!-- CHAPTER 02: INTRO SEQUENCE (PANELS 4, 5, 6)                         -->
       <!-- =================================================================== -->
-      <section id="intro" aria-label="Introduction Sequence" class="scroll-mt-20 mt-gutter-sm md:-mt-20 grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-stretch relative z-30">
+      <section id="intro" aria-label="Introduction Sequence" class="scroll-mt-16 mt-gutter-sm md:-mt-12 grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-stretch relative z-30">
 
         <!-- PANEL 4 (BOTTOM-LEFT TALL VERTICAL PANEL): WAVING HERO + SPEECH BUBBLE BELOW -->
         <div data-comic-panel="4" data-reveal="left" class="md:col-span-5 bg-paper p-gutter-xs comic-p4">
-          <div class="h-full min-h-[440px] md:min-h-[580px] bg-pitch-black comic-p4 relative overflow-hidden flex flex-col">
-            <div class="relative flex-1 min-h-[300px] md:min-h-[410px] pt-gutter-lg md:pt-14 bg-pitch-black overflow-hidden">
+          <div class="h-full min-h-[320px] md:min-h-[420px] bg-pitch-black comic-p4 relative overflow-hidden flex flex-col">
+            <div class="relative flex-1 min-h-[220px] md:min-h-[295px] pt-gutter-md md:pt-8 bg-pitch-black overflow-hidden">
               <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_waving_hero.jpg" alt="Illustration of Ritam Roy waving hello" class="w-full h-full object-cover object-top">
             </div>
             <!-- PROMINENT COMIC SPEECH BUBBLE BELOW IMAGE -->
-            <div data-stagger="bubble" style="--stagger-index: 2;" class="bg-pitch-black px-gutter-md pb-gutter-md pt-gutter-sm md:px-gutter-lg md:pb-gutter-lg flex justify-center">
-              <div class="relative w-full max-w-[380px] md:max-w-[440px] bg-paper text-ink border-4 border-ink rounded-lg px-gutter-lg py-gutter-md md:py-gutter-lg comic-shadow-cyan">
+            <div data-stagger="bubble" style="--stagger-index: 2;" class="bg-pitch-black px-gutter-md pb-gutter-md pt-gutter-xs md:px-gutter-md md:pb-gutter-md flex justify-center">
+              <div class="relative w-full max-w-[300px] md:max-w-[350px] bg-paper text-ink border-4 border-ink rounded-lg px-gutter-md py-gutter-sm md:py-gutter-md comic-shadow-cyan">
                 <svg aria-hidden="true" class="absolute -top-4 left-1/2 -translate-x-1/2 w-8 h-5 text-paper" viewBox="0 0 28 20" fill="none">
                   <path d="M2 20 L14 2 L26 20 Z" fill="#FFFDF7" stroke="#141010" stroke-width="3.5" stroke-linejoin="round"></path>
                   <path d="M3 20 H25" stroke="#FFFDF7" stroke-width="5"></path>
@@ -225,20 +225,20 @@
 
           <!-- PANEL 5 (UPPER-RIGHT SLANTED PANEL): AI HOLOGRAM AVATAR + REVOLVING LOGOS -->
           <div data-comic-panel="5" data-reveal="right" class="bg-paper p-gutter-xs comic-p5 flex-1">
-            <div class="h-full min-h-[290px] md:min-h-[340px] bg-pitch-black comic-p5 relative overflow-hidden">
+            <div class="h-full min-h-[220px] md:min-h-[250px] bg-pitch-black comic-p5 relative overflow-hidden">
               <img id="panel5-holo-img" data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_ai_holo_avatar.jpg" alt="Ritam Roy leaning against the frame holding out a holographic projection" class="w-full h-full object-cover object-right-top absolute inset-0">
               <div class="absolute inset-0 halftone-dark halftone-pulse pointer-events-none opacity-25"></div>
 
               <!-- REVOLVING HOLOGRAPHIC LOGOS CENTERED AROUND AVATAR'S PALM -->
-              <div id="palm-holo-orbit" aria-label="Revolving AI and design tool logos: Figma, Claude, Gemini, Antigravity" class="absolute left-[38%] md:left-[59%] top-[41%] -translate-x-1/2 -translate-y-1/2 w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 z-10 pointer-events-none">
+              <div id="palm-holo-orbit" aria-label="Revolving AI and design tool logos: Figma, Claude, Gemini, Antigravity" class="absolute left-[38%] md:left-[59%] top-[41%] -translate-x-1/2 -translate-y-1/2 w-40 h-40 sm:w-44 sm:h-44 md:w-48 md:h-48 z-10 pointer-events-none">
                 <div data-stagger="detail" style="--stagger-index: 1;" class="w-full h-full relative">
-                  <div class="absolute inset-5 rounded-full border-2 border-dashed border-cyan-burst/70 shadow-[0_0_28px_rgba(0,227,253,0.45)] holo-ring-reverse"></div>
-                  <div class="absolute inset-11 rounded-full border border-magenta-burst/60 shadow-[0_0_20px_rgba(231,0,114,0.35)]"></div>
+                  <div class="absolute inset-4 rounded-full border-2 border-dashed border-cyan-burst/70 shadow-[0_0_24px_rgba(0,227,253,0.45)] holo-ring-reverse"></div>
+                  <div class="absolute inset-9 rounded-full border border-magenta-burst/60 shadow-[0_0_16px_rgba(231,0,114,0.35)]"></div>
 
                   <div class="w-full h-full relative holo-orbit">
                     <!-- FIGMA OFFICIAL LOGO (TOP) -->
                     <div class="absolute top-0 left-1/2 -translate-x-1/2">
-                      <div class="holo-orbit-item w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-xl bg-paper border-2 border-cyan-burst shadow-[0_0_20px_rgba(0,227,253,0.8)] flex items-center justify-center p-2.5" title="Figma">
+                      <div class="holo-orbit-item w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-xl bg-paper border-2 border-cyan-burst shadow-[0_0_18px_rgba(0,227,253,0.8)] flex items-center justify-center p-2" title="Figma">
                         <svg viewBox="0 0 24 24" class="w-full h-full" aria-label="Figma">
                           <title>Figma</title>
                           <path d="M4 20a4 4 0 014-4h4v4a4 4 0 01-8 0z" fill="#24CB71"></path>
@@ -252,7 +252,7 @@
 
                     <!-- CLAUDE OFFICIAL LOGO (RIGHT) -->
                     <div class="absolute right-0 top-1/2 -translate-y-1/2">
-                      <div class="holo-orbit-item w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-xl bg-paper border-2 border-magenta-burst shadow-[0_0_20px_rgba(231,0,114,0.8)] flex items-center justify-center p-2.5" title="Claude">
+                      <div class="holo-orbit-item w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-xl bg-paper border-2 border-magenta-burst shadow-[0_0_18px_rgba(231,0,114,0.8)] flex items-center justify-center p-2" title="Claude">
                         <svg viewBox="0 0 24 24" class="w-full h-full" aria-label="Claude">
                           <title>Claude</title>
                           <path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757" fill-rule="nonzero"></path>
@@ -262,7 +262,7 @@
 
                     <!-- GEMINI OFFICIAL LOGO (BOTTOM) -->
                     <div class="absolute bottom-0 left-1/2 -translate-x-1/2">
-                      <div class="holo-orbit-item w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-xl bg-paper border-2 border-cyan-burst shadow-[0_0_20px_rgba(0,227,253,0.8)] flex items-center justify-center p-2.5" title="Gemini">
+                      <div class="holo-orbit-item w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-xl bg-paper border-2 border-cyan-burst shadow-[0_0_18px_rgba(0,227,253,0.8)] flex items-center justify-center p-2" title="Gemini">
                         <svg viewBox="0 0 24 24" class="w-full h-full" aria-label="Gemini">
                           <title>Gemini</title>
                           <defs>
@@ -289,7 +289,7 @@
 
                     <!-- ANTIGRAVITY OFFICIAL LOGO (LEFT) -->
                     <div class="absolute left-0 top-1/2 -translate-y-1/2">
-                      <div class="holo-orbit-item w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-xl bg-paper border-2 border-magenta-burst shadow-[0_0_20px_rgba(231,0,114,0.8)] flex items-center justify-center p-2.5" title="Antigravity">
+                      <div class="holo-orbit-item w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-xl bg-paper border-2 border-magenta-burst shadow-[0_0_18px_rgba(231,0,114,0.8)] flex items-center justify-center p-2" title="Antigravity">
                         <svg viewBox="0 0 24 24" class="w-full h-full" aria-label="Antigravity">
                           <title>Antigravity</title>
                           <defs>
@@ -327,8 +327,8 @@
               </div>
 
               <!-- SPEECH BUBBLE: "I love playing with AI" -->
-              <div data-stagger="bubble" style="--stagger-index: 2;" class="absolute bottom-4 left-4 md:bottom-6 md:left-6 z-20 max-w-[270px] sm:max-w-[330px] md:max-w-[360px]">
-                <div class="relative bg-paper text-ink border-4 border-ink rounded-lg px-gutter-lg py-gutter-md comic-shadow-cyan">
+              <div data-stagger="bubble" style="--stagger-index: 2;" class="absolute bottom-3 left-3 md:bottom-4 md:left-5 z-20 max-w-[230px] sm:max-w-[270px] md:max-w-[290px]">
+                <div class="relative bg-paper text-ink border-4 border-ink rounded-lg px-gutter-md py-gutter-sm comic-shadow-cyan">
                   <svg aria-hidden="true" class="absolute -top-4 right-10 w-7 h-5 text-paper" viewBox="0 0 28 20" fill="none">
                     <path d="M2 20 L18 2 L26 20 Z" fill="#FFFDF7" stroke="#141010" stroke-width="3.5" stroke-linejoin="round"></path>
                     <path d="M3 20 H25" stroke="#FFFDF7" stroke-width="5"></path>
@@ -343,12 +343,12 @@
 
           <!-- PANEL 6 (LOWER-RIGHT HORIZONTAL PANEL): KEEN EYES FOR UX -->
           <div data-comic-panel="6" data-reveal="left" class="bg-paper p-gutter-xs comic-p6">
-            <div class="bg-pitch-black text-paper comic-p6 relative overflow-hidden grid grid-cols-1 sm:grid-cols-12 items-center min-h-[180px] md:min-h-[200px]">
+            <div class="bg-pitch-black text-paper comic-p6 relative overflow-hidden grid grid-cols-1 sm:grid-cols-12 items-center min-h-[145px] md:min-h-[160px]">
               <div class="absolute inset-0 halftone-dark halftone-pulse pointer-events-none opacity-25 z-10"></div>
 
               <!-- LEFT SIDE: COMIC SPEECH BUBBLE -->
-              <div data-stagger="bubble" style="--stagger-index: 1;" class="sm:col-span-6 relative z-20 p-gutter-md flex items-center justify-center">
-                <div class="relative w-full bg-paper text-ink border-4 border-ink rounded-lg px-gutter-lg py-gutter-md comic-shadow-cyan">
+              <div data-stagger="bubble" style="--stagger-index: 1;" class="sm:col-span-6 relative z-20 p-gutter-sm md:p-gutter-md flex items-center justify-center">
+                <div class="relative w-full bg-paper text-ink border-4 border-ink rounded-lg px-gutter-md py-gutter-sm comic-shadow-cyan">
                   <p data-design-text-token="title-lg" class="font-title text-title-lg text-ink leading-snug">
                     with a very keen eyes for USER EXPERIENCE
                   </p>
@@ -360,7 +360,7 @@
               </div>
 
               <!-- RIGHT SIDE: SIDEWAYS-GLANCING CHARACTER EYES -->
-              <div class="sm:col-span-6 relative h-44 sm:h-full min-h-[180px] md:min-h-[200px] overflow-hidden">
+              <div class="sm:col-span-6 relative h-36 sm:h-full min-h-[145px] md:min-h-[160px] overflow-hidden">
                 <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_comic_eyes_sideways.jpg" alt="Animated comic character eyes behind round glasses glancing sideways" class="w-full h-full object-cover object-center">
                 <div class="hidden sm:block absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-pitch-black to-transparent pointer-events-none"></div>
               </div>
@@ -373,23 +373,23 @@
       <!-- =================================================================== -->
       <!-- CHAPTER 03: CRAFT & EXECUTION ACTION SEQUENCE (PANELS 7 - 11)       -->
       <!-- =================================================================== -->
-      <div id="action" class="scroll-mt-20">
+      <div id="action" class="scroll-mt-16">
 
         <!-- ROW 4 (PANELS 7 & 8): WIDE LEFT + NARROW RIGHT RECTANGULAR PANELS -->
         <section aria-label="Craft and Execution Sequence" class="mt-gutter-sm grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-stretch relative z-30">
 
           <!-- PANEL 7 (LEFT WIDE RECTANGLE): STUDIO FACE-OFF WITH WIREFRAME MONOLITH -->
           <div data-comic-panel="7" data-reveal="left" class="md:col-span-8 bg-paper p-gutter-xs comic-p7">
-            <div class="h-full min-h-[300px] md:min-h-[380px] bg-pitch-black comic-p7 relative overflow-hidden">
+            <div class="h-full min-h-[220px] md:min-h-[280px] bg-pitch-black comic-p7 relative overflow-hidden">
               <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_ext_faceoff_07.jpg" alt="Ritam Roy facing a towering holographic UI wireframe monolith" class="absolute inset-0 w-full h-full object-cover object-center">
               <div class="absolute inset-0 halftone-dark halftone-pulse pointer-events-none opacity-25"></div>
 
               <!-- STAGGERED COMIC SPEECH BUBBLES (UPPER-RIGHT) -->
-              <div class="absolute top-4 right-4 md:top-6 md:right-6 z-20 flex flex-col items-end gap-gutter-xs max-w-[230px] sm:max-w-[260px]">
-                <div data-stagger="sfx" style="--stagger-index: 1;" class="sfx-kinetic relative bg-paper text-ink border-4 border-ink rounded-full px-gutter-md py-gutter-xs comic-shadow-cyan">
+              <div class="absolute top-3 right-3 md:top-4 md:right-4 z-20 flex flex-col items-end gap-gutter-xs max-w-[200px] sm:max-w-[230px]">
+                <div data-stagger="sfx" style="--stagger-index: 1;" class="sfx-kinetic relative bg-paper text-ink border-4 border-ink rounded-full px-gutter-sm py-0.5 comic-shadow-cyan">
                   <p data-design-text-token="label-lg" class="font-label text-label-lg text-ink uppercase">HMMM.</p>
                 </div>
-                <div data-stagger="bubble" style="--stagger-index: 2;" class="relative mr-gutter-lg bg-paper text-ink border-4 border-ink rounded-lg px-gutter-md py-gutter-sm comic-shadow-cyan">
+                <div data-stagger="bubble" style="--stagger-index: 2;" class="relative mr-gutter-md bg-paper text-ink border-4 border-ink rounded-lg px-gutter-md py-gutter-xs comic-shadow-cyan">
                   <p data-design-text-token="title-md" class="font-title text-title-md text-ink">So... you design AND ship production code?</p>
                   <svg aria-hidden="true" class="absolute -bottom-4 left-8 w-6 h-5 text-paper" viewBox="0 0 24 20" fill="none">
                     <path d="M2 0 L12 18 L22 0 Z" fill="#FFFDF7" stroke="#141010" stroke-width="3.5" stroke-linejoin="round"></path>
@@ -402,21 +402,21 @@
 
           <!-- PANEL 8 (RIGHT TALL RECTANGLE): CONFIDENT CLOSE-UP PORTRAIT -->
           <div data-comic-panel="8" data-reveal="right" class="md:col-span-4 bg-paper p-gutter-xs comic-p8">
-            <div class="h-full min-h-[300px] md:min-h-[380px] bg-pitch-black comic-p8 relative overflow-hidden">
+            <div class="h-full min-h-[220px] md:min-h-[280px] bg-pitch-black comic-p8 relative overflow-hidden">
               <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_ext_portrait_08.jpg" alt="Close-up comic portrait of Ritam Roy with a confident smirk" class="absolute inset-0 w-full h-full object-cover object-top">
               <div class="absolute inset-0 halftone-dark halftone-pulse pointer-events-none opacity-25"></div>
 
               <!-- PAIRED TOP SPEECH BUBBLES -->
-              <div class="absolute top-3 inset-x-3 md:top-4 md:inset-x-4 z-20 flex items-center justify-between gap-gutter-sm">
-                <div data-stagger="bubble" style="--stagger-index: 1;" class="relative bg-paper text-ink border-4 border-ink rounded-lg px-gutter-md py-gutter-sm comic-shadow-magenta">
-                  <p data-design-text-token="title-lg" class="font-title text-title-lg text-ink uppercase">I DO BOTH.</p>
+              <div class="absolute top-3 inset-x-3 md:top-3 md:inset-x-3 z-20 flex items-center justify-between gap-gutter-xs">
+                <div data-stagger="bubble" style="--stagger-index: 1;" class="relative bg-paper text-ink border-4 border-ink rounded-lg px-gutter-sm py-gutter-xs comic-shadow-magenta">
+                  <p data-design-text-token="title-lg" class="font-title text-title-md text-ink uppercase">I DO BOTH.</p>
                   <svg aria-hidden="true" class="absolute -bottom-4 right-5 w-6 h-5 text-paper" viewBox="0 0 20 16" fill="none">
                     <path d="M2 0 L10 14 L18 0 Z" fill="#FFFDF7" stroke="#141010" stroke-width="3" stroke-linejoin="round"></path>
                     <path d="M3 0 H17" stroke="#FFFDF7" stroke-width="4"></path>
                   </svg>
                 </div>
-                <div data-stagger="bubble" style="--stagger-index: 2;" class="relative bg-paper text-ink border-4 border-ink rounded-lg px-gutter-md py-gutter-sm comic-shadow-cyan">
-                  <p data-design-text-token="title-lg" class="font-title text-title-lg text-ink uppercase">WATCH THIS.</p>
+                <div data-stagger="bubble" style="--stagger-index: 2;" class="relative bg-paper text-ink border-4 border-ink rounded-lg px-gutter-sm py-gutter-xs comic-shadow-cyan">
+                  <p data-design-text-token="title-lg" class="font-title text-title-md text-ink uppercase">WATCH THIS.</p>
                   <svg aria-hidden="true" class="absolute -bottom-4 left-5 w-6 h-5 text-paper" viewBox="0 0 20 16" fill="none">
                     <path d="M2 0 L10 14 L18 0 Z" fill="#FFFDF7" stroke="#141010" stroke-width="3" stroke-linejoin="round"></path>
                     <path d="M3 0 H17" stroke="#FFFDF7" stroke-width="4"></path>
@@ -431,13 +431,13 @@
         <!-- ROW 5 (PANEL 9): FULL-WIDTH SLANTED-BOTTOM ACTION STRIKE PANEL -->
         <section aria-label="Kinetic Execution Strike" class="mt-gutter-sm relative z-40">
           <div data-comic-panel="9" data-reveal="left" class="bg-paper p-gutter-xs comic-p9">
-            <div class="w-full min-h-[260px] md:min-h-[320px] bg-pitch-black comic-p9 relative overflow-hidden">
+            <div class="w-full min-h-[195px] md:min-h-[235px] bg-pitch-black comic-p9 relative overflow-hidden">
               <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_ext_strike_09.jpg" alt="Ritam Roy shattering a holographic UI wall with a kinetic cyan energy strike" class="absolute inset-0 w-full h-full object-cover object-[50%_18%]">
               <div class="absolute inset-0 halftone-dark halftone-pulse pointer-events-none opacity-25"></div>
 
               <!-- CENTERED IMPACT BUBBLE -->
-              <div data-stagger="sfx" style="--stagger-index: 1;" class="sfx-kinetic absolute top-6 left-[60%] -translate-x-1/2 md:top-8 md:left-[62%] z-20">
-                <div class="relative bg-paper text-ink border-4 border-ink rounded-full px-gutter-lg py-gutter-xs comic-shadow-yellow">
+              <div data-stagger="sfx" style="--stagger-index: 1;" class="sfx-kinetic absolute top-5 left-[60%] -translate-x-1/2 md:top-6 md:left-[62%] z-20">
+                <div class="relative bg-paper text-ink border-4 border-ink rounded-full px-gutter-md py-0.5 comic-shadow-yellow">
                   <p data-design-text-token="headline-md" class="font-title text-headline-md text-ink uppercase">SHIPPED!</p>
                   <svg aria-hidden="true" class="absolute -bottom-4 left-1/2 -translate-x-1/2 w-6 h-5 text-paper" viewBox="0 0 24 20" fill="none">
                     <path d="M2 0 L12 18 L22 0 Z" fill="#FFFDF7" stroke="#141010" stroke-width="3.5" stroke-linejoin="round"></path>
@@ -450,18 +450,18 @@
         </section>
 
         <!-- ROW 6 (PANEL 10): FULL-WIDTH DIAGONAL FINALE SPLASH PANEL -->
-        <section aria-label="Victorious Finale Splash" class="mt-gutter-sm md:-mt-16 relative z-50">
+        <section aria-label="Victorious Finale Splash" class="mt-gutter-sm md:-mt-10 relative z-50">
           <div data-comic-panel="10" data-reveal="right" class="bg-paper p-gutter-xs comic-p10">
-            <div class="w-full min-h-[380px] md:min-h-[480px] bg-pitch-black comic-p10 relative overflow-hidden">
+            <div class="w-full min-h-[280px] md:min-h-[345px] bg-pitch-black comic-p10 relative overflow-hidden">
               <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_ext_finale_10.jpg" alt="Ritam Roy standing victorious raising a glowing holographic design core" class="absolute inset-0 w-full h-full object-cover object-center">
               <div class="absolute inset-0 halftone-dark halftone-pulse pointer-events-none opacity-25"></div>
 
               <!-- STAGGERED DOUBLE SPEECH BUBBLE (NEAR CHARACTER RIGHT) -->
-              <div class="absolute top-12 right-4 md:top-[28%] md:right-[18%] z-20 flex flex-col items-end gap-gutter-sm max-w-[320px] sm:max-w-[380px] md:max-w-[420px]">
-                <div data-stagger="bubble" style="--stagger-index: 1;" class="relative mr-gutter-xl bg-paper text-ink border-4 border-ink rounded-full px-gutter-lg py-gutter-sm comic-shadow-cyan">
+              <div class="absolute top-10 right-4 md:top-[24%] md:right-[16%] z-20 flex flex-col items-end gap-gutter-xs max-w-[280px] sm:max-w-[340px]">
+                <div data-stagger="bubble" style="--stagger-index: 1;" class="relative mr-gutter-lg bg-paper text-ink border-4 border-ink rounded-full px-gutter-md py-gutter-xs comic-shadow-cyan">
                   <p data-design-text-token="headline-md" class="font-title text-headline-md text-ink">Every pixel...</p>
                 </div>
-                <div data-stagger="bubble" style="--stagger-index: 2;" class="relative bg-paper text-ink border-4 border-ink rounded-full px-gutter-xl py-gutter-sm md:py-gutter-md comic-shadow-magenta">
+                <div data-stagger="bubble" style="--stagger-index: 2;" class="relative bg-paper text-ink border-4 border-ink rounded-full px-gutter-lg py-gutter-xs md:py-gutter-sm comic-shadow-magenta">
                   <p data-design-text-token="headline-md" class="font-title text-headline-md text-ink">...built to ship.</p>
                   <svg aria-hidden="true" class="absolute -bottom-5 left-10 w-8 h-6 text-paper" viewBox="0 0 24 20" fill="none">
                     <path d="M2 0 L12 18 L22 0 Z" fill="#FFFDF7" stroke="#141010" stroke-width="3.5" stroke-linejoin="round"></path>
@@ -476,13 +476,13 @@
         <!-- ROW 7 (PANEL 11): FULL-WIDTH CASE STUDIES INVITATION ROOFTOP PANEL -->
         <section aria-label="Case Studies Invitation" class="mt-gutter-sm relative z-50">
           <div data-comic-panel="11" data-reveal="left" class="bg-paper p-gutter-xs">
-            <div class="w-full min-h-[380px] md:min-h-[580px] bg-pitch-black relative overflow-hidden">
+            <div class="w-full min-h-[280px] md:min-h-[385px] bg-pitch-black relative overflow-hidden">
               <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_ext_pointing_down_11.jpg" alt="Ritam Roy on an urban city rooftop pointing downwards toward his case studies" class="absolute inset-0 w-full h-full object-cover object-center">
               <div class="absolute inset-0 halftone-dark halftone-pulse pointer-events-none opacity-25"></div>
 
               <!-- SPEECH BUBBLE EMERGING FROM CHARACTER -->
-              <div data-stagger="bubble" style="--stagger-index: 1;" class="absolute bottom-4 right-4 sm:bottom-auto sm:top-[22%] sm:right-[6%] z-20 max-w-[330px] sm:max-w-[440px] md:max-w-[540px]">
-                <div class="relative bg-paper text-ink border-4 border-ink rounded-lg px-gutter-lg py-gutter-md md:px-gutter-xl md:py-gutter-lg comic-shadow-cyan">
+              <div data-stagger="bubble" style="--stagger-index: 1;" class="absolute bottom-4 right-4 sm:bottom-auto sm:top-[22%] sm:right-[6%] z-20 max-w-[290px] sm:max-w-[360px] md:max-w-[430px]">
+                <div class="relative bg-paper text-ink border-4 border-ink rounded-lg px-gutter-md py-gutter-sm md:px-gutter-lg md:py-gutter-md comic-shadow-cyan">
                   <p data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-ink uppercase">
                     Want to see my case studies?
                   </p>
@@ -501,23 +501,23 @@
       <!-- =================================================================== -->
       <!-- CHAPTER 04: CASE STUDY PANELS (PANELS 12, 13, 14)                   -->
       <!-- =================================================================== -->
-      <section id="case-studies" aria-label="Case Studies" class="scroll-mt-20 mt-gutter-sm flex flex-col gap-gutter-sm relative z-50">
+      <section id="case-studies" aria-label="Case Studies" class="scroll-mt-16 mt-gutter-sm flex flex-col gap-gutter-sm relative z-50">
 
         <!-- PANEL 12: CASE STUDY 01 (MEJORA HABIT TRACKER PDF) -->
         <article data-comic-panel="12" data-reveal="right" class="bg-paper p-gutter-xs case-panel-interactive">
-          <div class="w-full min-h-[280px] md:min-h-[380px] bg-pitch-black relative overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch">
+          <div class="w-full min-h-[240px] md:min-h-[310px] bg-pitch-black relative overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch">
             <div class="absolute inset-0 halftone-dark halftone-pulse pointer-events-none opacity-20"></div>
 
             <!-- CLEAN THUMBNAIL COLUMN (HERO TAGLINE + SCREENS ONLY) -->
-            <div class="md:col-span-5 relative min-h-[260px] md:min-h-[380px] border-b-4 md:border-b-0 md:border-r-4 border-paper overflow-hidden flex items-center justify-center" style="background-color: #072676;">
+            <div class="md:col-span-5 relative min-h-[220px] md:min-h-[310px] border-b-4 md:border-b-0 md:border-r-4 border-paper overflow-hidden flex items-center justify-center" style="background-color: #072676;">
               <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/mission_01_mejora_hero_v2.jpg" alt="Mejora Habit Tracker hero banner tagline New way to grow, compete and socialize alongside Hi-Fi mobile screens" class="w-full h-full object-contain object-center">
             </div>
 
             <!-- NARRATIVE & DESIGN INFO COLUMN -->
-            <div class="md:col-span-7 relative z-10 p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-md">
-              <div class="flex flex-col gap-gutter-sm">
+            <div class="md:col-span-7 relative z-10 p-gutter-md md:p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
                 <div data-stagger="detail" style="--stagger-index: 1;" class="flex flex-wrap items-center gap-gutter-sm">
-                  <span class="px-gutter-sm py-gutter-xs bg-cyan-burst text-on-cyan-burst border-2 border-paper font-label text-label-sm uppercase">
+                  <span class="px-gutter-sm py-0.5 bg-cyan-burst text-on-cyan-burst border-2 border-paper font-label text-label-sm uppercase">
                     UX/UI CASE STUDY (PDF)
                   </span>
                   <span class="font-label text-label-sm text-dark-on-surface-variant uppercase">
@@ -527,23 +527,23 @@
                 <h2 data-stagger="bubble" style="--stagger-index: 2;" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-paper spiderverse-title uppercase">
                   MEJORA — HABIT TRACKER
                 </h2>
-                <p data-stagger="detail" style="--stagger-index: 2;" class="font-body text-body-md text-paper/95 leading-relaxed">
+                <p data-stagger="detail" style="--stagger-index: 2;" class="font-body text-body-md text-paper/95 leading-snug">
                   Turns brittle streak resets into lasting daily momentum with forgiving Habit Strength scoring, mood insights, focus lock controls, and friendly peer rivalry.
                 </p>
 
                 <!-- KEY CASE STUDY INSIGHTS -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md mt-gutter-xs">
-                  <div data-stagger="detail" style="--stagger-index: 2;" class="bg-ink-surface border-2 border-paper/40 p-gutter-md rounded-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm mt-gutter-xs">
+                  <div data-stagger="detail" style="--stagger-index: 2;" class="bg-ink-surface border-2 border-paper/40 p-3 rounded-sm">
                     <p class="font-label text-label-sm text-magenta-burst uppercase mb-gutter-xs">RESEARCH &amp; DISCOVERY</p>
-                    <ul class="font-body text-body-md text-paper/90 space-y-1 list-disc list-inside">
+                    <ul class="font-body text-body-md text-paper/90 space-y-0.5 list-disc list-inside">
                       <li>6 user interviews (ages 20–29) &amp; primary persona <strong class="text-paper">Victor</strong></li>
                       <li>4-app SWOT audit (Loop, Habit Diary, HabitNow, Habitica)</li>
                       <li>9-feature matrix (<strong class="text-paper">9/9 scope</strong>), 9 concepts &amp; full Site Map</li>
                     </ul>
                   </div>
-                  <div data-stagger="detail" style="--stagger-index: 3;" class="bg-ink-surface border-2 border-paper/40 p-gutter-md rounded-sm">
+                  <div data-stagger="detail" style="--stagger-index: 3;" class="bg-ink-surface border-2 border-paper/40 p-3 rounded-sm">
                     <p class="font-label text-label-sm text-cyan-burst uppercase mb-gutter-xs">DESIGN &amp; SYSTEM</p>
-                    <ul class="font-body text-body-md text-paper/90 space-y-1 list-disc list-inside">
+                    <ul class="font-body text-body-md text-paper/90 space-y-0.5 list-disc list-inside">
                       <li>Forgiving <em class="text-paper not-italic font-semibold">Habit Strength</em> score, 14-week heatmap &amp; mood logs</li>
                       <li>Peer habit collabs, leaderboards, focus lock &amp; task coupons</li>
                       <li>Strict 5-color system &amp; 35 Hi-Fi screens (Outfit + Jakarta Sans)</li>
@@ -553,26 +553,26 @@
               </div>
 
               <!-- DESIGN PALETTE & PDF ACTIONS ON THE SIDE -->
-              <div data-stagger="detail" style="--stagger-index: 4;" class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-paper/20">
+              <div data-stagger="detail" style="--stagger-index: 4;" class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-paper/20">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="font-label text-label-sm text-caption-yellow uppercase">
                     15-PAGE FIGMA PDF • 6 INTERVIEWS • 35 SCREENS
                   </span>
                   <div class="flex items-center gap-1.5" aria-label="Mejora brand color palette swatches">
-                    <span title="#FB6501 Primary Orange" class="inline-block w-3.5 h-3.5 rounded-sm border border-paper" style="background-color: #FB6501;"></span>
-                    <span title="#032F94 Secondary Navy" class="inline-block w-3.5 h-3.5 rounded-sm border border-paper" style="background-color: #032F94;"></span>
-                    <span title="#3366DD Base Cobalt" class="inline-block w-3.5 h-3.5 rounded-sm border border-paper" style="background-color: #3366DD;"></span>
-                    <span title="#FFFFFF Pure White" class="inline-block w-3.5 h-3.5 rounded-sm border border-ink" style="background-color: #FFFFFF;"></span>
-                    <span title="#3D3D3D Charcoal Ink" class="inline-block w-3.5 h-3.5 rounded-sm border border-paper" style="background-color: #3D3D3D;"></span>
+                    <span title="#FB6501 Primary Orange" class="inline-block w-3 h-3 rounded-sm border border-paper" style="background-color: #FB6501;"></span>
+                    <span title="#032F94 Secondary Navy" class="inline-block w-3 h-3 rounded-sm border border-paper" style="background-color: #032F94;"></span>
+                    <span title="#3366DD Base Cobalt" class="inline-block w-3 h-3 rounded-sm border border-paper" style="background-color: #3366DD;"></span>
+                    <span title="#FFFFFF Pure White" class="inline-block w-3 h-3 rounded-sm border border-ink" style="background-color: #FFFFFF;"></span>
+                    <span title="#3D3D3D Charcoal Ink" class="inline-block w-3 h-3 rounded-sm border border-paper" style="background-color: #3D3D3D;"></span>
                     <span class="font-label text-label-sm text-dark-on-surface-variant uppercase ml-1">OUTFIT • JAKARTA SANS</span>
                   </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-gutter-sm">
-                  <a href="assets/docs/mejora-ux-ui-case-study-v2.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary border-2 border-paper rounded-sm comic-shadow-cyan hover:translate-x-[2px] hover:translate-y-[2px] transition-transform duration-state-change cursor-pointer uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-burst">
+                  <a href="assets/docs/mejora-ux-ui-case-study-v2.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 bg-light-primary text-light-on-primary border-2 border-paper rounded-sm comic-shadow-cyan hover:translate-x-[2px] hover:translate-y-[2px] transition-transform duration-state-change cursor-pointer uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-burst">
                     <span class="font-label text-label-lg">Open Case Study</span>
                     <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_as_pdf</span>
                   </a>
-                  <a href="assets/docs/mejora-ux-ui-case-study-v2.pdf" download="Mejora-UX-UI-Case-Study-Ritam-Roy.pdf" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-ink-surface text-paper border-2 border-paper rounded-sm hover:bg-paper hover:text-ink transition-colors duration-state-change cursor-pointer uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-burst">
+                  <a href="assets/docs/mejora-ux-ui-case-study-v2.pdf" download="Mejora-UX-UI-Case-Study-Ritam-Roy.pdf" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 bg-ink-surface text-paper border-2 border-paper rounded-sm hover:bg-paper hover:text-ink transition-colors duration-state-change cursor-pointer uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-burst">
                     <span class="font-label text-label-sm">Download PDF</span>
                     <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
                   </a>
@@ -584,14 +584,14 @@
 
         <!-- PANEL 13: CASE STUDY 02 (INSTAGRAM REELS PLAYLISTS PDF) -->
         <article data-comic-panel="13" data-reveal="left" class="bg-paper p-gutter-xs case-panel-interactive">
-          <div class="w-full min-h-[280px] md:min-h-[380px] bg-pitch-black relative overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch">
+          <div class="w-full min-h-[240px] md:min-h-[310px] bg-pitch-black relative overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch">
             <div class="absolute inset-0 halftone-dark halftone-pulse pointer-events-none opacity-20"></div>
 
             <!-- NARRATIVE & DESIGN INFO COLUMN (LEFT ON DESKTOP FOR ALTERNATING RHYTHM) -->
-            <div class="md:col-span-7 order-2 md:order-1 relative z-10 p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-md">
-              <div class="flex flex-col gap-gutter-sm">
+            <div class="md:col-span-7 order-2 md:order-1 relative z-10 p-gutter-md md:p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
                 <div data-stagger="detail" style="--stagger-index: 1;" class="flex flex-wrap items-center gap-gutter-sm">
-                  <span class="px-gutter-sm py-gutter-xs bg-magenta-burst text-on-magenta-burst border-2 border-paper font-label text-label-sm uppercase">
+                  <span class="px-gutter-sm py-0.5 bg-magenta-burst text-on-magenta-burst border-2 border-paper font-label text-label-sm uppercase">
                     UX/UI CASE STUDY (PDF)
                   </span>
                   <span class="font-label text-label-sm text-dark-on-surface-variant uppercase">
@@ -601,23 +601,23 @@
                 <h2 data-stagger="bubble" style="--stagger-index: 2;" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-paper spiderverse-title uppercase">
                   INSTAGRAM REELS PLAYLISTS
                 </h2>
-                <p data-stagger="detail" style="--stagger-index: 2;" class="font-body text-body-md text-paper/95 leading-relaxed">
+                <p data-stagger="detail" style="--stagger-index: 2;" class="font-body text-body-md text-paper/95 leading-snug">
                   Turns chaotic 150+ multi-part Reels into binge-worthy Playlists with an in-player Series Drawer, Auto-Next playback, and a Creator Organizer.
                 </p>
 
                 <!-- KEY CASE STUDY INSIGHTS -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md mt-gutter-xs">
-                  <div data-stagger="detail" style="--stagger-index: 2;" class="bg-ink-surface border-2 border-paper/40 p-gutter-md rounded-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm mt-gutter-xs">
+                  <div data-stagger="detail" style="--stagger-index: 2;" class="bg-ink-surface border-2 border-paper/40 p-3 rounded-sm">
                     <p class="font-label text-label-sm text-magenta-burst uppercase mb-gutter-xs">RESEARCH &amp; DISCOVERY</p>
-                    <ul class="font-body text-body-md text-paper/90 space-y-1 list-disc list-inside">
+                    <ul class="font-body text-body-md text-paper/90 space-y-0.5 list-disc list-inside">
                       <li>3 user empathy maps &amp; 6 FigJam affinity themes</li>
                       <li>Dual personas: <strong class="text-paper">Rohan</strong> (viewer) &amp; <strong class="text-paper">Dev</strong> (creator)</li>
                       <li>3-platform SWOT benchmark vs. Shorts &amp; TikTok</li>
                     </ul>
                   </div>
-                  <div data-stagger="detail" style="--stagger-index: 3;" class="bg-ink-surface border-2 border-paper/40 p-gutter-md rounded-sm">
+                  <div data-stagger="detail" style="--stagger-index: 3;" class="bg-ink-surface border-2 border-paper/40 p-3 rounded-sm">
                     <p class="font-label text-label-sm text-cyan-burst uppercase mb-gutter-xs">DESIGN &amp; SOLUTION</p>
-                    <ul class="font-body text-body-md text-paper/90 space-y-1 list-disc list-inside">
+                    <ul class="font-body text-body-md text-paper/90 space-y-0.5 list-disc list-inside">
                       <li>In-player <em class="text-paper not-italic font-semibold">"Watch full series ▶"</em> pill &amp; Auto-Next drawer</li>
                       <li>4th Profile <em class="text-paper not-italic font-semibold">Playlists</em> tab + drag-to-reorder composer</li>
                       <li>1-tap whole-series save across 12 WF &amp; 23 Hi-Fi screens</li>
@@ -627,28 +627,28 @@
               </div>
 
               <!-- DESIGN PALETTE & PDF ACTIONS ON THE SIDE -->
-              <div data-stagger="detail" style="--stagger-index: 4;" class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-paper/20">
+              <div data-stagger="detail" style="--stagger-index: 4;" class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-paper/20">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="font-label text-label-sm text-caption-yellow uppercase">
                     13-PAGE FIGMA PDF • 3 INTERVIEWS • 35 SCREENS
                   </span>
                   <div class="flex items-center gap-1.5" aria-label="Instagram Reels Playlists color palette swatches">
-                    <span title="#FEDA75" class="inline-block w-3.5 h-3.5 rounded-sm border border-paper" style="background-color: #FEDA75;"></span>
-                    <span title="#FA7E1E" class="inline-block w-3.5 h-3.5 rounded-sm border border-paper" style="background-color: #FA7E1E;"></span>
-                    <span title="#D62976" class="inline-block w-3.5 h-3.5 rounded-sm border border-paper" style="background-color: #D62976;"></span>
-                    <span title="#962FBF" class="inline-block w-3.5 h-3.5 rounded-sm border border-paper" style="background-color: #962FBF;"></span>
-                    <span title="#4F5BD5" class="inline-block w-3.5 h-3.5 rounded-sm border border-paper" style="background-color: #4F5BD5;"></span>
-                    <span title="#0095F6" class="inline-block w-3.5 h-3.5 rounded-sm border border-paper" style="background-color: #0095F6;"></span>
-                    <span title="#1CD14F" class="inline-block w-3.5 h-3.5 rounded-sm border border-paper" style="background-color: #1CD14F;"></span>
+                    <span title="#FEDA75" class="inline-block w-3 h-3 rounded-sm border border-paper" style="background-color: #FEDA75;"></span>
+                    <span title="#FA7E1E" class="inline-block w-3 h-3 rounded-sm border border-paper" style="background-color: #FA7E1E;"></span>
+                    <span title="#D62976" class="inline-block w-3 h-3 rounded-sm border border-paper" style="background-color: #D62976;"></span>
+                    <span title="#962FBF" class="inline-block w-3 h-3 rounded-sm border border-paper" style="background-color: #962FBF;"></span>
+                    <span title="#4F5BD5" class="inline-block w-3 h-3 rounded-sm border border-paper" style="background-color: #4F5BD5;"></span>
+                    <span title="#0095F6" class="inline-block w-3 h-3 rounded-sm border border-paper" style="background-color: #0095F6;"></span>
+                    <span title="#1CD14F" class="inline-block w-3 h-3 rounded-sm border border-paper" style="background-color: #1CD14F;"></span>
                     <span class="font-label text-label-sm text-dark-on-surface-variant uppercase ml-1">INTER • 18 TOKENS</span>
                   </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-gutter-sm">
-                  <a href="assets/docs/instagram-reels-playlists-case-study-v2.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm bg-cyan-burst text-on-cyan-burst border-2 border-paper rounded-sm comic-shadow-magenta hover:translate-x-[2px] hover:translate-y-[2px] transition-transform duration-state-change cursor-pointer uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-magenta-burst">
+                  <a href="assets/docs/instagram-reels-playlists-case-study-v2.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 bg-cyan-burst text-on-cyan-burst border-2 border-paper rounded-sm comic-shadow-magenta hover:translate-x-[2px] hover:translate-y-[2px] transition-transform duration-state-change cursor-pointer uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-magenta-burst">
                     <span class="font-label text-label-lg">Open Case Study</span>
                     <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_as_pdf</span>
                   </a>
-                  <a href="assets/docs/instagram-reels-playlists-case-study-v2.pdf" download="Instagram-Reels-Playlists-Case-Study-Ritam-Roy.pdf" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-ink-surface text-paper border-2 border-paper rounded-sm hover:bg-paper hover:text-ink transition-colors duration-state-change cursor-pointer uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-burst">
+                  <a href="assets/docs/instagram-reels-playlists-case-study-v2.pdf" download="Instagram-Reels-Playlists-Case-Study-Ritam-Roy.pdf" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 bg-ink-surface text-paper border-2 border-paper rounded-sm hover:bg-paper hover:text-ink transition-colors duration-state-change cursor-pointer uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-burst">
                     <span class="font-label text-label-sm">Download PDF</span>
                     <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
                   </a>
@@ -657,7 +657,7 @@
             </div>
 
             <!-- CLEAN THUMBNAIL COLUMN (HERO TAGLINE + SCREENS ONLY) -->
-            <div class="md:col-span-5 order-1 md:order-2 relative min-h-[260px] md:min-h-[380px] border-b-4 md:border-b-0 md:border-l-4 border-paper overflow-hidden flex items-center justify-center" style="background-color: #0A0D12;">
+            <div class="md:col-span-5 order-1 md:order-2 relative min-h-[220px] md:min-h-[310px] border-b-4 md:border-b-0 md:border-l-4 border-paper overflow-hidden flex items-center justify-center" style="background-color: #0A0D12;">
               <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/mission_02_ig_playlists_hero_v3.jpg" alt="Instagram Reels Playlists hero tagline Stop the endless Part-2 hunt alongside Hi-Fi Playlist Player, Reels overlay, and Episodes Drawer screens" class="w-full h-full object-contain object-center">
             </div>
           </div>
@@ -665,9 +665,9 @@
 
         <!-- PANEL 14: CASE STUDY 03 (COMING SOON) -->
         <article data-comic-panel="14" data-reveal="right" class="bg-paper p-gutter-xs">
-          <div class="w-full min-h-[260px] md:min-h-[320px] bg-pitch-black relative overflow-hidden flex items-center justify-center p-gutter-xl">
+          <div class="w-full min-h-[175px] md:min-h-[220px] bg-pitch-black relative overflow-hidden flex items-center justify-center p-gutter-lg">
             <div class="absolute inset-0 halftone-dark halftone-pulse pointer-events-none opacity-25"></div>
-            <h2 data-stagger="bubble" style="--stagger-index: 1;" class="relative z-10 font-display text-[48px] sm:text-[64px] md:text-[84px] leading-none text-paper spiderverse-title tracking-wider uppercase text-center">
+            <h2 data-stagger="bubble" style="--stagger-index: 1;" class="relative z-10 font-display text-[40px] sm:text-[52px] md:text-[66px] leading-none text-paper spiderverse-title tracking-wider uppercase text-center">
               COMING SOON
             </h2>
           </div>
@@ -680,22 +680,22 @@
     <!-- =================================================================== -->
     <!-- CHAPTER 05 (PANEL 15): COMIC ORIGIN STORY & INTERACTIVE GALLERY     -->
     <!-- =================================================================== -->
-    <section id="about-me" aria-label="About Ritam Roy and Contact" class="scroll-mt-20 w-full max-w-7xl mx-auto px-gutter-md md:px-gutter-lg pb-gutter-xl relative z-50">
+    <section id="about-me" aria-label="About Ritam Roy and Contact" class="scroll-mt-16 w-full max-w-5xl mx-auto px-gutter-md md:px-gutter-lg pb-gutter-lg relative z-50">
       <div data-comic-panel="15" data-reveal="left" class="bg-paper p-gutter-xs comic-p15">
         <div class="w-full bg-pitch-black comic-p15 relative overflow-hidden">
           <img data-stagger="art" style="--stagger-index: 0;" src="assets/images/user_full_portrait.jpg" alt="Full portrait illustration of Ritam Roy holding a glowing stylus surrounded by holographic UI panels" class="absolute inset-0 w-full h-full object-cover object-top opacity-25">
           <div class="absolute inset-0 bg-gradient-to-r from-pitch-black/95 via-pitch-black/85 to-pitch-black/70 pointer-events-none"></div>
           <div class="absolute inset-0 halftone-dark halftone-pulse pointer-events-none opacity-30"></div>
 
-          <div class="relative z-10 w-full px-gutter-md py-gutter-xl md:px-10 md:py-12 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+          <div class="relative z-10 w-full px-gutter-md py-gutter-lg md:px-7 md:py-8 grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center">
 
             <!-- LEFT COMIC STORY COLUMN: SPEECH BUBBLES, EXTENDED ORIGIN BIO & BIGGER CTAS -->
-            <div class="lg:col-span-7 flex flex-col items-start gap-gutter-md">
+            <div class="lg:col-span-7 flex flex-col items-start gap-3">
               <div class="flex flex-wrap items-center gap-gutter-sm">
-                <span data-stagger="sfx" style="--stagger-index: 1; --sfx-rot: -2deg;" class="sfx-kinetic inline-block px-gutter-md py-gutter-xs bg-caption-yellow text-on-caption-yellow border-4 border-ink rounded-sm comic-shadow-cyan font-label text-label-sm uppercase -rotate-2">
+                <span data-stagger="sfx" style="--stagger-index: 1; --sfx-rot: -2deg;" class="sfx-kinetic inline-block px-3 py-0.5 bg-caption-yellow text-on-caption-yellow border-4 border-ink rounded-sm comic-shadow-cyan font-label text-label-sm uppercase -rotate-2">
                   ISSUE CREDITS • CHAPTER 05
                 </span>
-                <span data-stagger="sfx" style="--stagger-index: 1;" class="inline-block px-gutter-sm py-gutter-xs bg-magenta-burst text-on-magenta-burst border-2 border-paper font-headline text-title-lg tracking-wider uppercase comic-shadow-ink-sm">
+                <span data-stagger="sfx" style="--stagger-index: 1;" class="inline-block px-2.5 py-0.5 bg-magenta-burst text-on-magenta-burst border-2 border-paper font-headline text-title-lg tracking-wider uppercase comic-shadow-ink-sm">
                   ORIGIN STORY!
                 </span>
               </div>
@@ -705,7 +705,7 @@
               </h2>
 
               <!-- PRIMARY COMIC SPEECH BUBBLE -->
-              <div data-stagger="bubble" style="--stagger-index: 2;" class="relative w-full bg-paper text-ink border-4 border-ink rounded-lg px-gutter-lg py-gutter-md comic-shadow-cyan">
+              <div data-stagger="bubble" style="--stagger-index: 2;" class="relative w-full bg-paper text-ink border-4 border-ink rounded-lg px-gutter-md py-3 comic-shadow-cyan">
                 <svg aria-hidden="true" class="hidden sm:block absolute top-1/2 -right-5 -translate-y-1/2 w-6 h-7 text-paper" viewBox="0 0 20 24" fill="none">
                   <path d="M0 2 L18 12 L0 22 Z" fill="#FFFDF7" stroke="#141010" stroke-width="3.5" stroke-linejoin="round"></path>
                   <path d="M0 3 V21" stroke="#FFFDF7" stroke-width="5"></path>
@@ -716,33 +716,33 @@
               </div>
 
               <!-- EMPHASIZED NARRATIVE CAPTION BLOCK -->
-              <div data-stagger="bubble" style="--stagger-index: 3;" class="relative w-full bg-caption-yellow text-on-caption-yellow border-4 border-ink rounded-sm p-gutter-md md:p-gutter-lg comic-shadow-magenta">
-                <span class="inline-block px-gutter-sm py-[2px] bg-ink text-caption-yellow font-label text-label-sm uppercase mb-gutter-sm">
+              <div data-stagger="bubble" style="--stagger-index: 3;" class="relative w-full bg-caption-yellow text-on-caption-yellow border-4 border-ink rounded-sm p-3.5 md:p-4 comic-shadow-magenta">
+                <span class="inline-block px-gutter-sm py-[2px] bg-ink text-caption-yellow font-label text-label-sm uppercase mb-1.5">
                   BEHIND THE MASK • OFF THE CLOCK
                 </span>
-                <p data-design-text-token="body-lg" class="font-body text-body-md md:text-body-lg text-ink font-medium leading-relaxed">
+                <p data-design-text-token="body-lg" class="font-body text-body-md md:text-body-lg text-ink font-medium leading-snug">
                   Away from my desk, I'm an all-out <strong class="font-extrabold underline decoration-2">football buff</strong>—I love playing on the pitch, watching every thrilling match, and talking football tactics for hours. I also live for <strong class="font-extrabold underline decoration-2">good music and singing</strong>; I don't play instruments, but singing along when a great song hits is my favorite reset. And above all, I'm a massive <strong class="font-extrabold underline decoration-2">Marvel Comics &amp; MCU nerd</strong> who grew up flipping comic pages and catching every MCU movie—which is why my portfolio reads like an issue!
                 </p>
               </div>
 
               <!-- HIGH-IMPACT COMIC SOCIAL CTA BUTTONS + PLAIN EMAIL TEXT -->
-              <div data-stagger="detail" style="--stagger-index: 4;" class="flex flex-col items-start gap-gutter-md pt-gutter-xs w-full">
-                <div class="flex flex-wrap items-center gap-gutter-sm md:gap-gutter-md">
-                  <a href="https://github.com/ritamk18" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3.5 md:py-4 bg-paper text-ink border-4 border-ink rounded-sm comic-shadow-yellow hover:-translate-x-[3px] hover:-translate-y-[3px] active:translate-x-[1px] active:translate-y-[1px] transition-transform duration-state-change uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-caption-yellow">
-                    <span class="font-headline text-headline-md md:text-[26px] tracking-wider leading-none">GitHub</span>
-                    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">open_in_new</span>
+              <div data-stagger="detail" style="--stagger-index: 4;" class="flex flex-col items-start gap-3 pt-1 w-full">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <a href="https://github.com/ritamk18" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-5 py-2.5 md:py-3 bg-paper text-ink border-4 border-ink rounded-sm comic-shadow-yellow hover:-translate-x-[3px] hover:-translate-y-[3px] active:translate-x-[1px] active:translate-y-[1px] transition-transform duration-state-change uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-caption-yellow">
+                    <span class="font-headline text-title-lg md:text-[22px] tracking-wider leading-none">GitHub</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
                   </a>
-                  <a href="https://www.linkedin.com/in/ritam-roy-2b01283b9/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3.5 md:py-4 bg-cyan-burst text-on-cyan-burst border-4 border-paper rounded-sm comic-shadow-magenta hover:-translate-x-[3px] hover:-translate-y-[3px] active:translate-x-[1px] active:translate-y-[1px] transition-transform duration-state-change uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-burst">
-                    <span class="font-headline text-headline-md md:text-[26px] tracking-wider leading-none">LinkedIn</span>
-                    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">open_in_new</span>
+                  <a href="https://www.linkedin.com/in/ritam-roy-2b01283b9/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-5 py-2.5 md:py-3 bg-cyan-burst text-on-cyan-burst border-4 border-paper rounded-sm comic-shadow-magenta hover:-translate-x-[3px] hover:-translate-y-[3px] active:translate-x-[1px] active:translate-y-[1px] transition-transform duration-state-change uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-burst">
+                    <span class="font-headline text-title-lg md:text-[22px] tracking-wider leading-none">LinkedIn</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
                   </a>
-                  <a href="https://www.instagram.com/avijanfootball?knvt=MW9keTkwb2VubzcwNg==" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3.5 md:py-4 bg-magenta-burst text-on-magenta-burst border-4 border-paper rounded-sm comic-shadow-cyan hover:-translate-x-[3px] hover:-translate-y-[3px] active:translate-x-[1px] active:translate-y-[1px] transition-transform duration-state-change uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-magenta-burst">
-                    <span class="font-headline text-headline-md md:text-[26px] tracking-wider leading-none">Instagram</span>
-                    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">open_in_new</span>
+                  <a href="https://www.instagram.com/avijanfootball?knvt=MW9keTkwb2VubzcwNg==" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-5 py-2.5 md:py-3 bg-magenta-burst text-on-magenta-burst border-4 border-paper rounded-sm comic-shadow-cyan hover:-translate-x-[3px] hover:-translate-y-[3px] active:translate-x-[1px] active:translate-y-[1px] transition-transform duration-state-change uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-magenta-burst">
+                    <span class="font-headline text-title-lg md:text-[22px] tracking-wider leading-none">Instagram</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
                   </a>
                 </div>
                 <p class="font-label text-label-lg text-paper/90 flex flex-wrap items-center gap-2">
-                  <span class="material-symbols-outlined text-cyan-burst text-[18px]" aria-hidden="true">mail</span>
+                  <span class="material-symbols-outlined text-cyan-burst text-[16px]" aria-hidden="true">mail</span>
                   <span class="uppercase text-dark-on-surface-variant">EMAIL:</span>
                   <a href="mailto:ritamk18@gmail.com" class="text-cyan-burst underline decoration-2 underline-offset-4 hover:text-caption-yellow transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-burst">ritamk18@gmail.com</a>
                 </p>
@@ -751,7 +751,7 @@
 
             <!-- RIGHT COMIC SNAPSHOT PANELS: 3 COMPACT INTERACTIVE PHOTO PANELS (HOVER OR CLICK TO REVEAL) -->
             <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
-              <div data-stagger="sfx" style="--stagger-index: 3;" class="flex items-center justify-between gap-gutter-xs bg-ink-surface border-2 border-paper px-gutter-md py-gutter-xs comic-shadow-cyan">
+              <div data-stagger="sfx" style="--stagger-index: 3;" class="flex items-center justify-between gap-gutter-xs bg-ink-surface border-2 border-paper px-3 py-1.5 comic-shadow-cyan">
                 <span class="font-label text-label-sm text-cyan-burst uppercase">MY OTHER SIDE • 3 PANELS</span>
                 <span class="font-label text-label-sm text-paper/80 uppercase">HOVER OR CLICK PHOTO</span>
               </div>
@@ -759,14 +759,14 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
                 <!-- COMPACT PHOTO PANEL 1: FOOTBALL BUFF -->
                 <button type="button" data-about-card data-stagger="detail" style="--stagger-index: 4;" aria-pressed="false" class="about-photo-card group relative text-left bg-paper p-[3px] comic-shadow-yellow focus:outline-none focus-visible:ring-2 focus-visible:ring-caption-yellow cursor-pointer">
-                  <div class="relative h-44 sm:h-48 w-full bg-pitch-black overflow-hidden">
+                  <div class="relative h-36 sm:h-40 w-full bg-pitch-black overflow-hidden">
                     <img src="assets/images/user_about_football_messi.jpg" alt="Ritam Roy smiling alongside Lionel Messi in FC Barcelona jerseys" class="about-photo-img w-full h-full object-cover object-[50%_18%]">
-                    <span class="absolute top-2 left-2 z-10 px-2 py-[2px] bg-caption-yellow text-on-caption-yellow border-2 border-ink font-label text-[11px] font-bold uppercase">
+                    <span class="absolute top-2 left-2 z-10 px-2 py-[2px] bg-caption-yellow text-on-caption-yellow border-2 border-ink font-label text-[10px] font-bold uppercase">
                       01 • FOOTBALL
                     </span>
-                    <div class="about-photo-overlay absolute inset-0 z-20 bg-gradient-to-t from-pitch-black/95 via-pitch-black/65 to-pitch-black/25 border-2 border-caption-yellow p-3 flex flex-col justify-end gap-1.5 [text-shadow:0_2px_6px_rgba(0,0,0,0.95)]">
+                    <div class="about-photo-overlay absolute inset-0 z-20 bg-gradient-to-t from-pitch-black/95 via-pitch-black/65 to-pitch-black/25 border-2 border-caption-yellow p-2.5 flex flex-col justify-end gap-1 [text-shadow:0_2px_6px_rgba(0,0,0,0.95)]">
                       <div class="flex items-center justify-between gap-2">
-                        <span class="inline-flex items-center gap-1 px-2 py-[2px] bg-pitch-black/80 border border-caption-yellow/80 rounded-sm font-label text-label-sm text-caption-yellow uppercase">
+                        <span class="inline-flex items-center gap-1 px-1.5 py-[1px] bg-pitch-black/80 border border-caption-yellow/80 rounded-sm font-label text-label-sm text-caption-yellow uppercase">
                           <span class="material-symbols-outlined text-title-md" aria-hidden="true">sports_soccer</span>
                           <span>FOOTBALL BUFF</span>
                         </span>
@@ -780,14 +780,14 @@
 
                 <!-- COMPACT PHOTO PANEL 2: MUSIC & SINGING -->
                 <button type="button" data-about-card data-stagger="detail" style="--stagger-index: 5;" aria-pressed="false" class="about-photo-card group relative text-left bg-paper p-[3px] comic-shadow-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-burst cursor-pointer">
-                  <div class="relative h-44 sm:h-48 w-full bg-pitch-black overflow-hidden">
+                  <div class="relative h-36 sm:h-40 w-full bg-pitch-black overflow-hidden">
                     <img src="assets/images/user_about_campfire.jpg" alt="Ritam Roy smiling beside a warm campfire at night in a burgundy hoodie" class="about-photo-img w-full h-full object-cover object-[50%_20%]">
-                    <span class="absolute top-2 left-2 z-10 px-2 py-[2px] bg-cyan-burst text-on-cyan-burst border-2 border-ink font-label text-[11px] font-bold uppercase">
+                    <span class="absolute top-2 left-2 z-10 px-2 py-[2px] bg-cyan-burst text-on-cyan-burst border-2 border-ink font-label text-[10px] font-bold uppercase">
                       02 • MUSIC
                     </span>
-                    <div class="about-photo-overlay absolute inset-0 z-20 bg-gradient-to-t from-pitch-black/95 via-pitch-black/65 to-pitch-black/25 border-2 border-cyan-burst p-3 flex flex-col justify-end gap-1.5 [text-shadow:0_2px_6px_rgba(0,0,0,0.95)]">
+                    <div class="about-photo-overlay absolute inset-0 z-20 bg-gradient-to-t from-pitch-black/95 via-pitch-black/65 to-pitch-black/25 border-2 border-cyan-burst p-2.5 flex flex-col justify-end gap-1 [text-shadow:0_2px_6px_rgba(0,0,0,0.95)]">
                       <div class="flex items-center justify-between gap-2">
-                        <span class="inline-flex items-center gap-1 px-2 py-[2px] bg-pitch-black/80 border border-cyan-burst/80 rounded-sm font-label text-label-sm text-cyan-burst uppercase">
+                        <span class="inline-flex items-center gap-1 px-1.5 py-[1px] bg-pitch-black/80 border border-cyan-burst/80 rounded-sm font-label text-label-sm text-cyan-burst uppercase">
                           <span class="material-symbols-outlined text-title-md" aria-hidden="true">music_note</span>
                           <span>MUSIC &amp; SINGING</span>
                         </span>
@@ -802,14 +802,14 @@
                 <!-- COMPACT PHOTO PANEL 3: MARVEL COMICS & MCU NERD -->
                 <div class="sm:col-span-2 flex justify-center">
                   <button type="button" data-about-card data-stagger="detail" style="--stagger-index: 6;" aria-pressed="false" class="about-photo-card group relative text-left w-full sm:w-4/5 bg-paper p-[3px] comic-shadow-magenta focus:outline-none focus-visible:ring-2 focus-visible:ring-magenta-burst cursor-pointer">
-                    <div class="relative h-44 sm:h-48 w-full bg-pitch-black overflow-hidden">
+                    <div class="relative h-36 sm:h-40 w-full bg-pitch-black overflow-hidden">
                       <img src="assets/images/user_about_portrait.jpg" alt="Portrait of Ritam Roy outdoors in a beige sweatshirt against a cyan sky" class="about-photo-img w-full h-full object-cover object-[50%_15%]">
-                      <span class="absolute top-2 left-2 z-10 px-2 py-[2px] bg-magenta-burst text-on-magenta-burst border-2 border-ink font-label text-[11px] font-bold uppercase">
+                      <span class="absolute top-2 left-2 z-10 px-2 py-[2px] bg-magenta-burst text-on-magenta-burst border-2 border-ink font-label text-[10px] font-bold uppercase">
                         03 • MARVEL &amp; MCU
                       </span>
-                      <div class="about-photo-overlay absolute inset-0 z-20 bg-gradient-to-t from-pitch-black/95 via-pitch-black/65 to-pitch-black/25 border-2 border-magenta-burst p-3 flex flex-col justify-end gap-1.5 [text-shadow:0_2px_6px_rgba(0,0,0,0.95)]">
+                      <div class="about-photo-overlay absolute inset-0 z-20 bg-gradient-to-t from-pitch-black/95 via-pitch-black/65 to-pitch-black/25 border-2 border-magenta-burst p-2.5 flex flex-col justify-end gap-1 [text-shadow:0_2px_6px_rgba(0,0,0,0.95)]">
                         <div class="flex items-center justify-between gap-2">
-                          <span class="inline-flex items-center gap-1 px-2 py-[2px] bg-pitch-black/80 border border-magenta-burst/80 rounded-sm font-label text-label-sm text-magenta-burst uppercase">
+                          <span class="inline-flex items-center gap-1 px-1.5 py-[1px] bg-pitch-black/80 border border-magenta-burst/80 rounded-sm font-label text-label-sm text-magenta-burst uppercase">
                             <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_stories</span>
                             <span>MARVEL &amp; MCU NERD</span>
                           </span>
